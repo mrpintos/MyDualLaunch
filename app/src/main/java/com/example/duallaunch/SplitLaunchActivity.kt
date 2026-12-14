@@ -2,6 +2,9 @@ package com.example.duallaunch
 
 import android.app.Activity
 import android.app.ActivityOptions
+import android.app.AppOpsManager
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
@@ -10,13 +13,22 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
+import android.os.SystemClock
 import android.util.Log
 
 class SplitLaunchActivity : Activity() {
 
     companion object {
         private const val TAG = "DualLaunchDiag"
+        private const val POLL_INTERVAL_MS = 50L
+        private const val USAGE_TIMEOUT_MS = 2200L
     }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var pollRunnable: Runnable? = null
+    private var secondLaunchRunnable: Runnable? = null
+    private var splitActionRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,18 +42,13 @@ class SplitLaunchActivity : Activity() {
         val useBounds = prefs.getBoolean("use_bounds", true)
         val verticalSplit = prefs.getBoolean("vertical_split", false)
         val useNewTask = prefs.getBoolean("use_new_task", true)
-        val runDiag = prefs.getBoolean("run_diag", false)
+        val runDiag = prefs.getBoolean("run_diag", true)
         val trySplitAction = prefs.getBoolean("try_split_action", false)
-        val splitRatio = prefs.getString("split_ratio", "50_50") ?: "50_50"
-        val delayMs = prefs.getLong("delay_ms", 300L)
+        val useUsageStats = prefs.getBoolean("use_usage_stats", true)
+        val delayMs = prefs.getLong("delay_ms", 150L).coerceIn(0L, 5000L)
 
-        val firstFraction = when (splitRatio) {
-            "25_75" -> 0.25f
-            "75_25" -> 0.75f
-            else -> 0.50f
-        }
-
-        val configLine = "Cfg: delay=${delayMs}ms | RATIO=$splitRatio | ADJ=${onOff(useAdjacent)} | " +
+        val modeLabel = if (useUsageStats) "USAGE+${delayMs}ms" else "FIXED_${delayMs}ms"
+        val configLine = "Cfg: mode=$modeLabel | ADJ=${onOff(useAdjacent)} | " +
                 "MULT=${onOff(useMultipleTask)} | BOUNDS=${onOff(useBounds)} | " +
                 "VERT=${onOff(verticalSplit)} | NEWTASK=${onOff(useNewTask)} | " +
                 "SPLIT_INTENT=${onOff(trySplitAction)}"
@@ -52,6 +59,9 @@ class SplitLaunchActivity : Activity() {
             "Diagnóstico de intents: desactivado"
         }
 
+        val launchStartWallMs = System.currentTimeMillis()
+        val launchStartElapsedMs = SystemClock.elapsedRealtime()
+
         val app1Ok = if (!pkg1.isNullOrBlank()) {
             launchApp(
                 packageName = pkg1,
@@ -60,65 +70,243 @@ class SplitLaunchActivity : Activity() {
                 useMultipleTask = useMultipleTask,
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
-                firstFraction = firstFraction,
                 useNewTask = useNewTask
             )
         } else {
             false
         }
 
-        val handler = Handler(Looper.getMainLooper())
-        var splitIntentResult = "No solicitado"
-
-        if (trySplitAction) {
-            handler.postDelayed({
-                splitIntentResult = tryTriggerSplitIntent()
-            }, (delayMs / 2).coerceAtLeast(100L))
-        }
-
-        if (!pkg2.isNullOrBlank()) {
-            handler.postDelayed({
-                val app2Ok = launchApp(
-                    packageName = pkg2,
-                    isSecond = true,
-                    useAdjacent = useAdjacent,
-                    useMultipleTask = useMultipleTask,
-                    useBounds = useBounds,
-                    verticalSplit = verticalSplit,
-                    firstFraction = firstFraction,
-                    useNewTask = useNewTask
-                )
-                saveSummary(
-                    prefs = prefs,
-                    configLine = configLine,
-                    appsLine = "Apps: ${pkg1 ?: "-"} ($app1Ok) -> ${pkg2} ($app2Ok)",
-                    splitIntentResult = splitIntentResult,
-                    diagResult = diagResult
-                )
-                finish()
-            }, delayMs)
-        } else {
+        if (pkg2.isNullOrBlank()) {
             saveSummary(
                 prefs = prefs,
                 configLine = configLine,
                 appsLine = "Apps: ${pkg1 ?: "-"} ($app1Ok) -> (sin app2)",
+                triggerInfo = "Sin 2ª app",
+                splitIntentResult = "No solicitado",
+                diagResult = diagResult
+            )
+            finish()
+            return
+        }
+
+        val canUseUsageStats = useUsageStats && !pkg1.isNullOrBlank() && hasUsageStatsPermission()
+        if (useUsageStats && !canUseUsageStats) {
+            Log.w(TAG, "UsageStats requested but permission not granted; falling back to delay=${delayMs}ms")
+        }
+
+        if (canUseUsageStats) {
+            waitForForegroundThenLaunchSecond(
+                prefs = prefs,
+                configLine = configLine,
+                pkg1 = pkg1!!,
+                pkg2 = pkg2,
+                app1Ok = app1Ok,
+                launchStartWallMs = launchStartWallMs,
+                launchStartElapsedMs = launchStartElapsedMs,
+                extraDelayMs = delayMs,
+                useAdjacent = useAdjacent,
+                useMultipleTask = useMultipleTask,
+                useBounds = useBounds,
+                verticalSplit = verticalSplit,
+                useNewTask = useNewTask,
+                trySplitAction = trySplitAction,
+                diagResult = diagResult
+            )
+        } else {
+            val permNote = if (useUsageStats) " (sin permiso UsageStats)" else ""
+            scheduleSecondApp(
+                prefs = prefs,
+                configLine = configLine,
+                pkg1 = pkg1,
+                pkg2 = pkg2,
+                app1Ok = app1Ok,
+                waitMs = delayMs,
+                triggerInfo = "Delay fijo ${delayMs}ms$permNote",
+                useAdjacent = useAdjacent,
+                useMultipleTask = useMultipleTask,
+                useBounds = useBounds,
+                verticalSplit = verticalSplit,
+                useNewTask = useNewTask,
+                trySplitAction = trySplitAction,
+                diagResult = diagResult
+            )
+        }
+    }
+
+    private fun waitForForegroundThenLaunchSecond(
+        prefs: SharedPreferences,
+        configLine: String,
+        pkg1: String,
+        pkg2: String,
+        app1Ok: Boolean,
+        launchStartWallMs: Long,
+        launchStartElapsedMs: Long,
+        extraDelayMs: Long,
+        useAdjacent: Boolean,
+        useMultipleTask: Boolean,
+        useBounds: Boolean,
+        verticalSplit: Boolean,
+        useNewTask: Boolean,
+        trySplitAction: Boolean,
+        diagResult: String
+    ) {
+        val usageStatsManager = getSystemService(USAGE_STATS_SERVICE) as? UsageStatsManager
+        var triggered = false
+
+        val checkRunnable = object : Runnable {
+            override fun run() {
+                if (triggered || isFinishing) return
+
+                val nowElapsed = SystemClock.elapsedRealtime()
+                val elapsedSinceLaunch = nowElapsed - launchStartElapsedMs
+                val detected = usageStatsManager != null &&
+                        hasMoveToForegroundEvent(usageStatsManager, pkg1, launchStartWallMs - 300L)
+
+                if (detected || elapsedSinceLaunch >= USAGE_TIMEOUT_MS) {
+                    triggered = true
+                    val reason = if (detected) {
+                        "MOVE_TO_FOREGROUND en ${elapsedSinceLaunch}ms + ${extraDelayMs}ms"
+                    } else {
+                        "TIMEOUT (${elapsedSinceLaunch}ms) + ${extraDelayMs}ms"
+                    }
+                    Log.i(TAG, "UsageStats trigger: $reason")
+
+                    scheduleSecondApp(
+                        prefs = prefs,
+                        configLine = configLine,
+                        pkg1 = pkg1,
+                        pkg2 = pkg2,
+                        app1Ok = app1Ok,
+                        waitMs = extraDelayMs,
+                        triggerInfo = reason,
+                        useAdjacent = useAdjacent,
+                        useMultipleTask = useMultipleTask,
+                        useBounds = useBounds,
+                        verticalSplit = verticalSplit,
+                        useNewTask = useNewTask,
+                        trySplitAction = trySplitAction,
+                        diagResult = diagResult
+                    )
+                } else {
+                    handler.postDelayed(this, POLL_INTERVAL_MS)
+                }
+            }
+        }
+
+        pollRunnable = checkRunnable
+        handler.postDelayed(checkRunnable, POLL_INTERVAL_MS)
+    }
+
+    private fun hasMoveToForegroundEvent(
+        usm: UsageStatsManager,
+        targetPkg: String,
+        sinceWallMs: Long
+    ): Boolean {
+        val endTime = System.currentTimeMillis()
+        val events = usm.queryEvents(sinceWallMs, endTime) ?: return false
+        val event = UsageEvents.Event()
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            if (event.packageName == targetPkg &&
+                event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
+            ) {
+                return true
+            }
+        }
+        return false
+    }
+
+    private fun scheduleSecondApp(
+        prefs: SharedPreferences,
+        configLine: String,
+        pkg1: String?,
+        pkg2: String,
+        app1Ok: Boolean,
+        waitMs: Long,
+        triggerInfo: String,
+        useAdjacent: Boolean,
+        useMultipleTask: Boolean,
+        useBounds: Boolean,
+        verticalSplit: Boolean,
+        useNewTask: Boolean,
+        trySplitAction: Boolean,
+        diagResult: String
+    ) {
+        var splitIntentResult = "No solicitado"
+
+        if (trySplitAction && waitMs >= 100L) {
+            val splitRun = Runnable {
+                splitIntentResult = tryTriggerSplitIntent()
+            }
+            splitActionRunnable = splitRun
+            handler.postDelayed(splitRun, waitMs / 2)
+        } else if (trySplitAction) {
+            splitIntentResult = tryTriggerSplitIntent()
+        }
+
+        val launchSecondRun = Runnable {
+            val app2Ok = launchApp(
+                packageName = pkg2,
+                isSecond = true,
+                useAdjacent = useAdjacent,
+                useMultipleTask = useMultipleTask,
+                useBounds = useBounds,
+                verticalSplit = verticalSplit,
+                useNewTask = useNewTask
+            )
+            saveSummary(
+                prefs = prefs,
+                configLine = configLine,
+                appsLine = "Apps: ${pkg1 ?: "-"} ($app1Ok) -> $pkg2 ($app2Ok)",
+                triggerInfo = triggerInfo,
                 splitIntentResult = splitIntentResult,
                 diagResult = diagResult
             )
             finish()
         }
+
+        secondLaunchRunnable = launchSecondRun
+        handler.postDelayed(launchSecondRun, waitMs)
+    }
+
+    override fun onDestroy() {
+        pollRunnable?.let { handler.removeCallbacks(it) }
+        secondLaunchRunnable?.let { handler.removeCallbacks(it) }
+        splitActionRunnable?.let { handler.removeCallbacks(it) }
+        super.onDestroy()
+    }
+
+    private fun hasUsageStatsPermission(): Boolean {
+        val appOps = getSystemService(APP_OPS_SERVICE) as? AppOpsManager ?: return false
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            appOps.unsafeCheckOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                Process.myUid(),
+                packageName
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            appOps.checkOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                Process.myUid(),
+                packageName
+            )
+        }
+        return mode == AppOpsManager.MODE_ALLOWED
     }
 
     private fun saveSummary(
         prefs: SharedPreferences,
         configLine: String,
         appsLine: String,
+        triggerInfo: String,
         splitIntentResult: String,
         diagResult: String
     ) {
         val summary = buildString {
             appendLine(configLine)
             appendLine(appsLine)
+            appendLine("Disparo: $triggerInfo")
             appendLine("Intent split: $splitIntentResult")
             append(diagResult)
         }.trim()
@@ -134,7 +322,6 @@ class SplitLaunchActivity : Activity() {
         useMultipleTask: Boolean,
         useBounds: Boolean,
         verticalSplit: Boolean,
-        firstFraction: Float,
         useNewTask: Boolean
     ): Boolean {
         val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
@@ -159,20 +346,19 @@ class SplitLaunchActivity : Activity() {
             val w = metrics.widthPixels
             val h = metrics.heightPixels
             val rect = if (!verticalSplit) {
-                val cutX = (w * firstFraction).toInt()
-                if (!isSecond) Rect(0, 0, cutX, h) else Rect(cutX, 0, w, h)
+                val halfW = w / 2
+                if (!isSecond) Rect(0, 0, halfW, h) else Rect(halfW, 0, w, h)
             } else {
-                val cutY = (h * firstFraction).toInt()
-                if (!isSecond) Rect(0, 0, w, cutY) else Rect(0, cutY, w, h)
+                val halfH = h / 2
+                if (!isSecond) Rect(0, 0, w, halfH) else Rect(0, halfH, w, h)
             }
             options.setLaunchBounds(rect)
-            Log.d(TAG, "Bounds for $packageName (isSecond=$isSecond): $rect")
         }
 
         Log.d(
             TAG,
             "Launching pkg=$packageName isSecond=$isSecond flags=${launchIntent.flags} " +
-                    "adj=$useAdjacent mult=$useMultipleTask bounds=$useBounds vert=$verticalSplit ratio=$firstFraction"
+                    "adj=$useAdjacent mult=$useMultipleTask bounds=$useBounds vert=$verticalSplit"
         )
 
         return try {

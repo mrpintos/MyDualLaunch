@@ -1,11 +1,17 @@
 package com.example.duallaunch
 
+import android.app.AppOpsManager
 import android.content.Intent
 import android.content.pm.ResolveInfo
+import android.os.Build
 import android.os.Bundle
+import android.os.Process
+import android.provider.Settings
+import android.text.InputType
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Spinner
@@ -24,6 +30,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var apps: List<AppItem>
     private lateinit var tvDiagInfo: TextView
+    private lateinit var tvUsagePermStatus: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,9 +61,20 @@ class MainActivity : AppCompatActivity() {
         apps.indexOfFirst { it.packageName == savedPkg1 }.takeIf { it >= 0 }?.let { spinner1.setSelection(it) }
         apps.indexOfFirst { it.packageName == savedPkg2 }.takeIf { it >= 0 }?.let { spinner2.setSelection(it) }
 
+        tvUsagePermStatus = TextView(this).apply {
+            setPadding(0, 16, 0, 6)
+        }
+        val btnOpenUsageSettings = Button(this).apply {
+            text = "Abrir ajustes de Acceso al uso"
+            setOnClickListener {
+                startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+            }
+        }
+        refreshUsagePermStatus()
+
         val tvOptionsTitle = TextView(this).apply {
             text = "Opciones de prueba (WindowManager / Split):"
-            setPadding(0, 24, 0, 8)
+            setPadding(0, 20, 0, 8)
         }
 
         val cbAdjacent = CheckBox(this).apply {
@@ -84,38 +102,24 @@ class MainActivity : AppCompatActivity() {
             isChecked = prefs.getBoolean("try_split_action", false)
         }
         val cbRunDiag = CheckBox(this).apply {
-            text = "Registrar diagnóstico de intents/actividades en Logcat"
+            text = "Registrar diagnóstico de intents/actividades"
             isChecked = prefs.getBoolean("run_diag", true)
         }
 
-        val tvRatio = TextView(this).apply {
-            text = "Proporción de pantalla (App 1 / App 2):"
+        val cbWaitUsageStats = CheckBox(this).apply {
+            text = "Esperar evento UsageStats + extra ms (si OFF: delay fijo directo)"
+            isChecked = prefs.getBoolean("use_usage_stats", true)
             setPadding(0, 12, 0, 4)
-        }
-        val ratios = listOf("40_60" to "40% / 60%", "50_50" to "50% / 50%", "60_40" to "60% / 40%")
-        val spinnerRatio = Spinner(this).apply {
-            this.adapter = ArrayAdapter(
-                this@MainActivity,
-                android.R.layout.simple_spinner_dropdown_item,
-                ratios.map { it.second }
-            )
-            val savedRatio = prefs.getString("split_ratio", "50_50")
-            setSelection(ratios.indexOfFirst { it.first == savedRatio }.takeIf { it >= 0 } ?: 1)
         }
 
         val tvDelay = TextView(this).apply {
-            text = "Retraso entre App 1 y App 2:"
-            setPadding(0, 12, 0, 4)
+            text = "Milisegundos (extra tras evento o delay fijo directo, 0-5000):"
+            setPadding(0, 8, 0, 4)
         }
-        val delays = listOf(0L, 50L, 100L, 200L, 300L, 600L, 1200L, 2000L, 4000L)
-        val spinnerDelay = Spinner(this).apply {
-            this.adapter = ArrayAdapter(
-                this@MainActivity,
-                android.R.layout.simple_spinner_dropdown_item,
-                delays.map { "${it} ms" }
-            )
-            val savedDelay = prefs.getLong("delay_ms", 300L)
-            setSelection(delays.indexOf(savedDelay).takeIf { it >= 0 } ?: 2)
+        val etDelayMs = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            val savedDelay = prefs.getLong("delay_ms", 150L).coerceIn(0L, 5000L)
+            setText(savedDelay.toString())
         }
 
         tvDiagInfo = TextView(this).apply {
@@ -123,7 +127,17 @@ class MainActivity : AppCompatActivity() {
         }
         refreshDiagSummary()
 
-        fun saveCurrentConfig(app1: AppItem, app2: AppItem) {
+        fun readDelayMs(): Long {
+            val raw = etDelayMs.text.toString().trim().toLongOrNull()
+            val clamped = (raw ?: 0L).coerceIn(0L, 5000L)
+            if (etDelayMs.text.toString().trim() != clamped.toString()) {
+                etDelayMs.setText(clamped.toString())
+            }
+            return clamped
+        }
+
+        fun saveCurrentConfig(app1: AppItem, app2: AppItem): Long {
+            val delayVal = readDelayMs()
             prefs.edit()
                 .putString("pkg1", app1.packageName)
                 .putString("pkg2", app2.packageName)
@@ -134,9 +148,10 @@ class MainActivity : AppCompatActivity() {
                 .putBoolean("use_new_task", cbNewTask.isChecked)
                 .putBoolean("try_split_action", cbTrySplitAction.isChecked)
                 .putBoolean("run_diag", cbRunDiag.isChecked)
-                .putString("split_ratio", ratios[spinnerRatio.selectedItemPosition].first)
-                .putLong("delay_ms", delays[spinnerDelay.selectedItemPosition])
+                .putBoolean("use_usage_stats", cbWaitUsageStats.isChecked)
+                .putLong("delay_ms", delayVal)
                 .apply()
+            return delayVal
         }
 
         val btnSaveAndPin = Button(this).apply {
@@ -171,6 +186,10 @@ class MainActivity : AppCompatActivity() {
             addView(spinner1)
             addView(tvApp2)
             addView(spinner2)
+            addView(btnTestNow)
+            addView(btnSaveAndPin)
+            addView(tvUsagePermStatus)
+            addView(btnOpenUsageSettings)
             addView(tvOptionsTitle)
             addView(cbAdjacent)
             addView(cbMultipleTask)
@@ -179,12 +198,9 @@ class MainActivity : AppCompatActivity() {
             addView(cbNewTask)
             addView(cbTrySplitAction)
             addView(cbRunDiag)
-            addView(tvRatio)
-            addView(spinnerRatio)
+            addView(cbWaitUsageStats)
             addView(tvDelay)
-            addView(spinnerDelay)
-            addView(btnSaveAndPin)
-            addView(btnTestNow)
+            addView(etDelayMs)
             addView(tvDiagInfo)
         }
 
@@ -196,6 +212,37 @@ class MainActivity : AppCompatActivity() {
         if (::tvDiagInfo.isInitialized) {
             refreshDiagSummary()
         }
+        if (::tvUsagePermStatus.isInitialized) {
+            refreshUsagePermStatus()
+        }
+    }
+
+    private fun refreshUsagePermStatus() {
+        val granted = hasUsageStatsPermission()
+        tvUsagePermStatus.text = if (granted) {
+            "Acceso al uso (UsageStats): CONCEDIDO"
+        } else {
+            "Acceso al uso (UsageStats): NO CONCEDIDO (requerido para esperar evento)"
+        }
+    }
+
+    private fun hasUsageStatsPermission(): Boolean {
+        val appOps = getSystemService(APP_OPS_SERVICE) as? AppOpsManager ?: return false
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            appOps.unsafeCheckOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                Process.myUid(),
+                packageName
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            appOps.checkOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                Process.myUid(),
+                packageName
+            )
+        }
+        return mode == AppOpsManager.MODE_ALLOWED
     }
 
     private fun refreshDiagSummary() {
