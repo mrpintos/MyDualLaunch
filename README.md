@@ -6,38 +6,41 @@
 
 ## 🚀 Características principales
 
-- **Accesos directos y Widgets personalizados:** Permite crear accesos directos anclados en el launcher y widgets de escritorio con parejas de aplicaciones configuradas.
-- **Panel de pruebas e inspección:** Ajuste configurable en tiempo real de banderas de Intent (`FLAG_ACTIVITY_LAUNCH_ADJACENT`, `FLAG_ACTIVITY_NEW_TASK`, `FLAG_ACTIVITY_MULTIPLE_TASK`), retardos (delay en ms), proporciones de pantalla y división vertical/horizontal.
-- **Diagnóstico integrado sin PC:** Debido a la falta de Logcat en vivo durante la conducción, la app almacena un informe completo del último intento (`last_diag_summary` en `SharedPreferences`), visible directamente en la pantalla principal (`MainActivity`).
+- **Slots dedicados en el cajón de aplicaciones:** Soporte para hasta 4 accesos directos independientes en el cajón de aplicaciones del sistema (`Split Slot 1` a `Split Slot 4`), configurables dinámicamente con iconos vectoriales individuales.
+- **Accesos directos anclados y Widgets personalizados:** Permite crear accesos directos anclados en el escritorio y widgets con parejas de aplicaciones personalizadas.
+- **Panel de pruebas e inspección:** Ajuste configurable en tiempo real de banderas de Intent (`FLAG_ACTIVITY_LAUNCH_ADJACENT`, `FLAG_ACTIVITY_NEW_TASK`, `FLAG_ACTIVITY_MULTIPLE_TASK`), retardos (delay en ms), modo de espera `UsageStats` y división vertical/horizontal.
+- **Diagnóstico integrado sin PC:** Muestra un informe detallado del último intento de lanzamiento (`last_diag_summary` en `SharedPreferences`), incluyendo la fuente de activación (*Slot X*, *Directo/Shortcut*, *Prefs*).
+- **Filtrado de auto-selección:** Exclusión automática del propio paquete de DualLaunch en los selectores para evitar lanzamientos recursivos.
 
 ---
 
 ## 🛠️ Arquitectura y componentes
 
-- **`MainActivity`**: Interfaz de configuración donde se seleccionan las dos aplicaciones a vincular, los parámetros de prueba (flags, proporciones, tiempos) y se generan los accesos directos/widgets.
-- **`SplitLaunchActivity`**: Actividad transparente encargada de ejecutar la secuencia de lanzamiento de la pareja de aplicaciones aplicando los flags de `ActivityOptions` y `Intent` con el retardo establecido.
+- **`MainActivity`**: Interfaz principal de configuración donde se seleccionan las aplicaciones a vincular, se asignan y habilitan los Slots (1-4), se ajustan los parámetros del sistema y se generan los accesos directos/widgets.
+- **`SplitLaunchActivity`**: Actividad transparente que gestiona la secuencia de apertura de las dos aplicaciones aplicando las opciones de `ActivityOptions` e `Intent`. Detecta automáticamente la procedencia del lanzamiento (vía alias de Slot `SplitSlot1Activity`...`SplitSlot4Activity` o extras del intent).
+- **`SplitSlot1Activity` ... `SplitSlot4Activity`**: Aliases de actividad (`<activity-alias>`) expuestos en el launcher del coche con iconos vectoriales dedicados (`ic_slot_1.xml` a `ic_slot_4.xml`).
 - **`SplitWidgetProvider`**: Provider para gestionar los widgets del escritorio del vehículo.
 
 ---
 
 ## ⚠️ Dificultades técnicas y limitaciones en ROMs de vehículos
 
-1. **Sin consola/Logcat en directo:** Al realizar pruebas sin un ordenador conectado, el flujo se diagnostica guardando métricas y estados en la interfaz mediante el panel *Último diagnóstico*.
+1. **Sin consola/Logcat en directo:** Al realizar pruebas en el coche sin PC conectado, el diagnóstico se visualiza en el panel *Último diagnóstico* de `MainActivity`.
 2. **Restricciones de la ROM del vehículo:**
-   - **`AccessibilityService` restringido:** El firmware de la unidad multimedia suele capar los servicios de accesibilidad de terceros, imposibilitando la automatización por gestos o detección activa de ventanas.
-   - **`WindowManager` propietario:** El divisor multiventana está gestionado por el sistema del fabricante. Los bounds arbitrarios (ej. 25/75 o 75/25) pueden ser ignorados o causar estados encadenados impredecibles.
-3. **Gestión de tareas y `launchMode`:** Cuando dos accesos directos comparten una aplicación (por ejemplo, *Maps + Amazon Music* y posteriormente *Waze + Amazon Music*), el sistema puede reutilizar la tarea previa en memoria.
-4. **Ausencia de callback de carga:** Android no notifica cuando una app ha finalizado su renderizado inicial. Por ello, la segunda ventana se desencadena tras un retardo calibrado (`delay_ms`).
+   - **`AccessibilityService` restringido:** El firmware de las unidades multimedia suele bloquear servicios de accesibilidad de terceros, impidiendo la automatización por gestos.
+   - **`WindowManager` propietario:** El divisor multiventana es controlado por la ROM. Los bounds arbitrarios (ej. 25/75 o 75/25) pueden ser ignorados o romper la división en ciertas combinaciones de apps.
+3. **Gestión de tareas y `launchMode`:** Al reutilizar aplicaciones en distintas combinaciones (ej. *Maps + Amazon Music* y luego *Waze + Amazon Music*), el sistema puede reutilizar tareas vivas en memoria.
+4. **Ausencia de callback de carga:** Se utiliza detección con `UsageStatsManager` (evento `MOVE_TO_FOREGROUND`) o retardos de seguridad (`delay_ms`) para desencadenar la segunda ventana en el momento óptimo.
 
 ---
 
 ## 💡 Observaciones de pruebas en vehículo
 
-- **`FLAG_ACTIVITY_LAUNCH_ADJACENT`:** Es la bandera clave al lanzar la segunda aplicación para forzar el acoplamiento en pantalla dividida.
-- **Retardo óptimo (Delay):** Es un parámetro crítico (~600 ms suele ser el valor óptimo para parejas como *Maps + Amazon Music*).
+- **`FLAG_ACTIVITY_LAUNCH_ADJACENT`:** Bandera fundamental al lanzar la segunda aplicación para forzar el acoplamiento en pantalla dividida.
+- **Retardo óptimo (Delay):** Parámetro crítico (~600 ms suele ser ideal para parejas como *Maps + Amazon Music*).
   - *Si el retardo es muy corto:* La segunda app se abre a pantalla completa sobre la primera.
-  - *Si el retardo es muy largo:* El sistema tiende a maximizar la primera app perdiendo el foco del divisor.
-- **Carga del sistema:** El tiempo óptimo puede variar según la carga de trabajo y rendimiento instantáneo de la unidad multimedia.
+  - *Si el retardo es muy largo:* El sistema tiende a maximizar la primera app perdiendo el divisor.
+- **Carga del sistema:** El tiempo óptimo varía según la carga instantánea del procesador de la pantalla del coche.
 
 ---
 

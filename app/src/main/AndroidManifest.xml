@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -34,6 +35,58 @@
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <activity-alias
+            android:name=".SplitSlot1Activity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_slot_1"
+            android:label="Split Slot 1"
+            android:targetActivity=".SplitLaunchActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".SplitSlot2Activity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_slot_2"
+            android:label="Split Slot 2"
+            android:targetActivity=".SplitLaunchActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".SplitSlot3Activity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_slot_3"
+            android:label="Split Slot 3"
+            android:targetActivity=".SplitLaunchActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".SplitSlot4Activity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_slot_4"
+            android:label="Split Slot 4"
+            android:targetActivity=".SplitLaunchActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <receiver
             android:name=".SplitWidgetProvider"
             android:exported="true">
@@ -45,4 +98,5 @@
                 android:resource="@xml/split_widget_info" />
         </receiver>
     </application>
+
 </manifest>

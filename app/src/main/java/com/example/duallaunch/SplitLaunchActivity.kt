@@ -16,6 +16,7 @@ import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
 import android.util.Log
+import android.widget.Toast
 
 class SplitLaunchActivity : Activity() {
 
@@ -34,8 +35,30 @@ class SplitLaunchActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         val prefs = getSharedPreferences("dual_launch_prefs", MODE_PRIVATE)
-        val pkg1 = intent.getStringExtra("pkg1") ?: prefs.getString("pkg1", null)
-        val pkg2 = intent.getStringExtra("pkg2") ?: prefs.getString("pkg2", null)
+        val slotNum = detectSlotNumber()
+
+        val pkg1: String?
+        val pkg2: String?
+        val sourceLabel: String
+
+        if (slotNum != null) {
+            pkg1 = prefs.getString("slot_${slotNum}_pkg1", null)
+            pkg2 = prefs.getString("slot_${slotNum}_pkg2", null)
+            sourceLabel = "Slot $slotNum"
+            if (pkg1.isNullOrBlank() || pkg2.isNullOrBlank()) {
+                Toast.makeText(
+                    this,
+                    "Slot $slotNum sin configurar. Abre Dual Launch MVP para vincular apps.",
+                    Toast.LENGTH_LONG
+                ).show()
+                finish()
+                return
+            }
+        } else {
+            pkg1 = intent.getStringExtra("pkg1") ?: prefs.getString("pkg1", null)
+            pkg2 = intent.getStringExtra("pkg2") ?: prefs.getString("pkg2", null)
+            sourceLabel = if (intent.hasExtra("pkg1")) "Directo/Shortcut" else "Prefs"
+        }
 
         val useAdjacent = prefs.getBoolean("use_adjacent", true)
         val useMultipleTask = prefs.getBoolean("use_multiple_task", false)
@@ -48,7 +71,7 @@ class SplitLaunchActivity : Activity() {
         val delayMs = prefs.getLong("delay_ms", 150L).coerceIn(0L, 5000L)
 
         val modeLabel = if (useUsageStats) "USAGE+${delayMs}ms" else "FIXED_${delayMs}ms"
-        val configLine = "Cfg: mode=$modeLabel | ADJ=${onOff(useAdjacent)} | " +
+        val configLine = "Cfg [$sourceLabel]: mode=$modeLabel | ADJ=${onOff(useAdjacent)} | " +
                 "MULT=${onOff(useMultipleTask)} | BOUNDS=${onOff(useBounds)} | " +
                 "VERT=${onOff(verticalSplit)} | NEWTASK=${onOff(useNewTask)} | " +
                 "SPLIT_INTENT=${onOff(trySplitAction)}"
@@ -130,6 +153,17 @@ class SplitLaunchActivity : Activity() {
                 trySplitAction = trySplitAction,
                 diagResult = diagResult
             )
+        }
+    }
+
+    private fun detectSlotNumber(): Int? {
+        val className = intent.component?.className ?: return null
+        return when {
+            className.endsWith(".SplitSlot1Activity") -> 1
+            className.endsWith(".SplitSlot2Activity") -> 2
+            className.endsWith(".SplitSlot3Activity") -> 3
+            className.endsWith(".SplitSlot4Activity") -> 4
+            else -> null
         }
     }
 

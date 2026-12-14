@@ -1,7 +1,10 @@
 package com.example.duallaunch
 
 import android.app.AppOpsManager
+import android.content.ComponentName
 import android.content.Intent
+import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.os.Build
 import android.os.Bundle
@@ -31,6 +34,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var apps: List<AppItem>
     private lateinit var tvDiagInfo: TextView
     private lateinit var tvUsagePermStatus: TextView
+    private lateinit var spinnerSlot: Spinner
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +44,7 @@ class MainActivity : AppCompatActivity() {
         }
         val resolveInfos: List<ResolveInfo> = packageManager.queryIntentActivities(mainIntent, 0)
         apps = resolveInfos
+            .filter { it.activityInfo.packageName != packageName }
             .map { AppItem(it.loadLabel(packageManager).toString(), it.activityInfo.packageName) }
             .distinctBy { it.packageName }
             .sortedBy { it.label.lowercase() }
@@ -60,6 +65,36 @@ class MainActivity : AppCompatActivity() {
 
         apps.indexOfFirst { it.packageName == savedPkg1 }.takeIf { it >= 0 }?.let { spinner1.setSelection(it) }
         apps.indexOfFirst { it.packageName == savedPkg2 }.takeIf { it >= 0 }?.let { spinner2.setSelection(it) }
+
+        val tvSlotTitle = TextView(this).apply {
+            text = "Slot del cajón de aplicaciones (1-4):"
+            setPadding(0, 16, 0, 4)
+        }
+        spinnerSlot = Spinner(this)
+        refreshSlotSpinner(prefs)
+
+        val btnBindSlot = Button(this).apply {
+            text = "Vincular apps al Slot seleccionado"
+            setOnClickListener {
+                val app1 = spinner1.selectedItem as? AppItem ?: return@setOnClickListener
+                val app2 = spinner2.selectedItem as? AppItem ?: return@setOnClickListener
+                val slotNum = spinnerSlot.selectedItemPosition + 1
+
+                prefs.edit()
+                    .putString("slot_${slotNum}_pkg1", app1.packageName)
+                    .putString("slot_${slotNum}_pkg2", app2.packageName)
+                    .putString("slot_${slotNum}_label", "${app1.label} + ${app2.label}")
+                    .apply()
+
+                enableSlotAlias(slotNum)
+                refreshSlotSpinner(prefs, keepSelection = slotNum - 1)
+                Toast.makeText(
+                    this@MainActivity,
+                    "Slot $slotNum vinculado: ${app1.label} + ${app2.label}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
 
         tvUsagePermStatus = TextView(this).apply {
             setPadding(0, 16, 0, 6)
@@ -155,7 +190,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val btnSaveAndPin = Button(this).apply {
-            text = "Guardar y crear acceso directo"
+            text = "Guardar y crear acceso directo (anclar)"
             setOnClickListener {
                 val app1 = spinner1.selectedItem as? AppItem ?: return@setOnClickListener
                 val app2 = spinner2.selectedItem as? AppItem ?: return@setOnClickListener
@@ -186,8 +221,11 @@ class MainActivity : AppCompatActivity() {
             addView(spinner1)
             addView(tvApp2)
             addView(spinner2)
-            addView(btnTestNow)
+            addView(tvSlotTitle)
+            addView(spinnerSlot)
+            addView(btnBindSlot)
             addView(btnSaveAndPin)
+            addView(btnTestNow)
             addView(tvUsagePermStatus)
             addView(btnOpenUsageSettings)
             addView(tvOptionsTitle)
@@ -205,6 +243,31 @@ class MainActivity : AppCompatActivity() {
         }
 
         setContentView(ScrollView(this).apply { addView(layout) })
+    }
+
+    private fun refreshSlotSpinner(prefs: SharedPreferences, keepSelection: Int = 0) {
+        val items = (1..4).map { slot ->
+            val label = prefs.getString("slot_${slot}_label", null)
+            if (label.isNullOrBlank()) "Slot $slot (sin asignar)" else "Slot $slot: $label"
+        }
+        spinnerSlot.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, items)
+        spinnerSlot.setSelection(keepSelection.coerceIn(0, 3))
+    }
+
+    private fun enableSlotAlias(slotNum: Int) {
+        try {
+            val comp = ComponentName(
+                packageName,
+                "com.example.duallaunch.SplitSlot${slotNum}Activity"
+            )
+            packageManager.setComponentEnabledSetting(
+                comp,
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP
+            )
+        } catch (e: Exception) {
+            android.util.Log.w("DualLaunchDiag", "No se pudo habilitar SplitSlot${slotNum}Activity: ${e.message}")
+        }
     }
 
     override fun onResume() {
