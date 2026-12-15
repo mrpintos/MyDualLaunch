@@ -24,12 +24,21 @@ class SplitLaunchActivity : Activity() {
         private const val TAG = "DualLaunchDiag"
         private const val POLL_INTERVAL_MS = 50L
         private const val USAGE_TIMEOUT_MS = 2200L
+        private const val POST_SECOND_OBSERVE_MS = 600L
     }
 
     private val handler = Handler(Looper.getMainLooper())
     private var pollRunnable: Runnable? = null
     private var secondLaunchRunnable: Runnable? = null
     private var splitActionRunnable: Runnable? = null
+    private var postObserveRunnable: Runnable? = null
+
+    private data class RecordedEvent(
+        val elapsedMs: Long,
+        val pkgShort: String,
+        val eventName: String,
+        val className: String
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,11 +76,19 @@ class SplitLaunchActivity : Activity() {
         val useNewTask = prefs.getBoolean("use_new_task", true)
         val runDiag = prefs.getBoolean("run_diag", true)
         val trySplitAction = prefs.getBoolean("try_split_action", false)
+        val useWindowingMode = prefs.getBoolean("use_windowing_mode", true)
+        val useConfigChange = prefs.getBoolean("use_config_change", false)
         val useUsageStats = prefs.getBoolean("use_usage_stats", true)
         val delayMs = prefs.getLong("delay_ms", 150L).coerceIn(0L, 5000L)
 
-        val modeLabel = if (useUsageStats) "USAGE+${delayMs}ms" else "FIXED_${delayMs}ms"
+        val modeLabel = if (useUsageStats) {
+            val evLabel = if (useConfigChange) "CONFIG" else "FG"
+            "USAGE_$evLabel+${delayMs}ms"
+        } else {
+            "FIXED_${delayMs}ms"
+        }
         val configLine = "Cfg [$sourceLabel]: mode=$modeLabel | ADJ=${onOff(useAdjacent)} | " +
+                "WIN_MODE=${onOff(useWindowingMode)} | " +
                 "MULT=${onOff(useMultipleTask)} | BOUNDS=${onOff(useBounds)} | " +
                 "VERT=${onOff(verticalSplit)} | NEWTASK=${onOff(useNewTask)} | " +
                 "SPLIT_INTENT=${onOff(trySplitAction)}"
@@ -93,7 +110,8 @@ class SplitLaunchActivity : Activity() {
                 useMultipleTask = useMultipleTask,
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
-                useNewTask = useNewTask
+                useNewTask = useNewTask,
+                useWindowingMode = useWindowingMode
             )
         } else {
             false
@@ -105,6 +123,8 @@ class SplitLaunchActivity : Activity() {
                 configLine = configLine,
                 appsLine = "Apps: ${pkg1 ?: "-"} ($app1Ok) -> (sin app2)",
                 triggerInfo = "Sin 2ª app",
+                pkg1EventsLog = "Eventos pkg1: ninguno",
+                postEventsLog = "Eventos post: ninguno",
                 splitIntentResult = "No solicitado",
                 diagResult = diagResult
             )
@@ -132,6 +152,8 @@ class SplitLaunchActivity : Activity() {
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
                 useNewTask = useNewTask,
+                useWindowingMode = useWindowingMode,
+                useConfigChange = useConfigChange,
                 trySplitAction = trySplitAction,
                 diagResult = diagResult
             )
@@ -143,13 +165,17 @@ class SplitLaunchActivity : Activity() {
                 pkg1 = pkg1,
                 pkg2 = pkg2,
                 app1Ok = app1Ok,
+                launchStartWallMs = launchStartWallMs,
+                launchStartElapsedMs = launchStartElapsedMs,
                 waitMs = delayMs,
                 triggerInfo = "Delay fijo ${delayMs}ms$permNote",
+                pkg1EventsLog = "Eventos pkg1: modo delay fijo",
                 useAdjacent = useAdjacent,
                 useMultipleTask = useMultipleTask,
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
                 useNewTask = useNewTask,
+                useWindowingMode = useWindowingMode,
                 trySplitAction = trySplitAction,
                 diagResult = diagResult
             )
@@ -181,43 +207,79 @@ class SplitLaunchActivity : Activity() {
         useBounds: Boolean,
         verticalSplit: Boolean,
         useNewTask: Boolean,
+        useWindowingMode: Boolean,
+        useConfigChange: Boolean,
         trySplitAction: Boolean,
         diagResult: String
     ) {
         val usageStatsManager = getSystemService(USAGE_STATS_SERVICE) as? UsageStatsManager
+        val collectedPkg1Events = mutableListOf<RecordedEvent>()
+        val seenKeys = mutableSetOf<String>()
         var triggered = false
+        var firstDetectedMs: Long? = null
+        var firstDetectedClass = "-"
+
+        val targetEvName = if (useConfigChange) "CONFIG_CHANGE" else "MOVE_TO_FOREGROUND"
 
         val checkRunnable = object : Runnable {
             override fun run() {
                 if (triggered || isFinishing) return
 
+                val nowWall = System.currentTimeMillis()
                 val nowElapsed = SystemClock.elapsedRealtime()
                 val elapsedSinceLaunch = nowElapsed - launchStartElapsedMs
-                val detected = usageStatsManager != null &&
-                        hasMoveToForegroundEvent(usageStatsManager, pkg1, launchStartWallMs - 300L)
 
+                if (usageStatsManager != null) {
+                    val newEvents = pollEventsForPackages(
+                        usm = usageStatsManager,
+                        targetPkgs = setOf(pkg1),
+                        sinceWallMs = launchStartWallMs - 300L,
+                        endWallMs = nowWall,
+                        launchStartWallMs = launchStartWallMs,
+                        launchStartElapsedMs = launchStartElapsedMs,
+                        seenKeys = seenKeys
+                    )
+                    for (ev in newEvents) {
+                        collectedPkg1Events.add(ev)
+                        Log.d(
+                            TAG,
+                            "pkg1 event @${ev.elapsedMs}ms: ${ev.eventName} (${ev.className})"
+                        )
+                        if (firstDetectedMs == null && ev.eventName == targetEvName) {
+                            firstDetectedMs = ev.elapsedMs
+                            firstDetectedClass = ev.className
+                        }
+                    }
+                }
+
+                val detected = firstDetectedMs != null
                 if (detected || elapsedSinceLaunch >= USAGE_TIMEOUT_MS) {
                     triggered = true
                     val reason = if (detected) {
-                        "MOVE_TO_FOREGROUND en ${elapsedSinceLaunch}ms + ${extraDelayMs}ms"
+                        "$targetEvName [$firstDetectedClass] en ${firstDetectedMs}ms + ${extraDelayMs}ms"
                     } else {
                         "TIMEOUT (${elapsedSinceLaunch}ms) + ${extraDelayMs}ms"
                     }
                     Log.i(TAG, "UsageStats trigger: $reason")
 
+                    val pkg1EventsSummary = formatEventsLog("Eventos pkg1", collectedPkg1Events)
                     scheduleSecondApp(
                         prefs = prefs,
                         configLine = configLine,
                         pkg1 = pkg1,
                         pkg2 = pkg2,
                         app1Ok = app1Ok,
+                        launchStartWallMs = launchStartWallMs,
+                        launchStartElapsedMs = launchStartElapsedMs,
                         waitMs = extraDelayMs,
                         triggerInfo = reason,
+                        pkg1EventsLog = pkg1EventsSummary,
                         useAdjacent = useAdjacent,
                         useMultipleTask = useMultipleTask,
                         useBounds = useBounds,
                         verticalSplit = verticalSplit,
                         useNewTask = useNewTask,
+                        useWindowingMode = useWindowingMode,
                         trySplitAction = trySplitAction,
                         diagResult = diagResult
                     )
@@ -231,23 +293,67 @@ class SplitLaunchActivity : Activity() {
         handler.postDelayed(checkRunnable, POLL_INTERVAL_MS)
     }
 
-    private fun hasMoveToForegroundEvent(
+    private fun pollEventsForPackages(
         usm: UsageStatsManager,
-        targetPkg: String,
-        sinceWallMs: Long
-    ): Boolean {
-        val endTime = System.currentTimeMillis()
-        val events = usm.queryEvents(sinceWallMs, endTime) ?: return false
+        targetPkgs: Set<String>,
+        sinceWallMs: Long,
+        endWallMs: Long,
+        launchStartWallMs: Long,
+        launchStartElapsedMs: Long,
+        seenKeys: MutableSet<String>
+    ): List<RecordedEvent> {
+        val events = usm.queryEvents(sinceWallMs, endWallMs) ?: return emptyList()
         val event = UsageEvents.Event()
+        val result = mutableListOf<RecordedEvent>()
+
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
-            if (event.packageName == targetPkg &&
-                event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
-            ) {
-                return true
+            val pkg = event.packageName ?: continue
+            if (pkg !in targetPkgs) continue
+
+            val cls = shortenClassName(pkg, event.className)
+            val evName = eventTypeName(event.eventType)
+            val relElapsed = (launchStartElapsedMs + (event.timeStamp - launchStartWallMs))
+                .coerceAtLeast(0L) - launchStartElapsedMs
+            val safeElapsed = relElapsed.coerceAtLeast(0L)
+
+            val dedupKey = "${event.timeStamp}|${event.eventType}|$pkg|${event.className ?: ""}"
+            if (seenKeys.add(dedupKey)) {
+                result.add(RecordedEvent(safeElapsed, pkg.substringAfterLast('.'), evName, cls))
             }
         }
-        return false
+        return result.sortedBy { it.elapsedMs }
+    }
+
+    private fun formatEventsLog(prefix: String, events: List<RecordedEvent>): String {
+        if (events.isEmpty()) return "$prefix: ninguno capturado"
+        val items = events.takeLast(8).joinToString(" | ") {
+            "[${it.pkgShort}] ${it.eventName}(${it.className})@${it.elapsedMs}ms"
+        }
+        return "$prefix: $items"
+    }
+
+    private fun shortenClassName(pkg: String, rawClass: String?): String {
+        if (rawClass.isNullOrBlank()) return "-"
+        return if (rawClass.startsWith("$pkg.")) {
+            rawClass.removePrefix("$pkg.")
+        } else {
+            rawClass.substringAfterLast('.')
+        }
+    }
+
+    private fun eventTypeName(type: Int): String {
+        return when (type) {
+            UsageEvents.Event.MOVE_TO_FOREGROUND -> "MOVE_TO_FOREGROUND"
+            UsageEvents.Event.MOVE_TO_BACKGROUND -> "MOVE_TO_BACKGROUND"
+            UsageEvents.Event.ACTIVITY_PAUSED -> "ACTIVITY_PAUSED"
+            UsageEvents.Event.ACTIVITY_STOPPED -> "ACTIVITY_STOPPED"
+            UsageEvents.Event.USER_INTERACTION -> "USER_INTERACTION"
+            UsageEvents.Event.CONFIGURATION_CHANGE -> "CONFIG_CHANGE"
+            UsageEvents.Event.KEYGUARD_SHOWN -> "KEYGUARD_SHOWN"
+            UsageEvents.Event.KEYGUARD_HIDDEN -> "KEYGUARD_HIDDEN"
+            else -> "TYPE_$type"
+        }
     }
 
     private fun scheduleSecondApp(
@@ -256,13 +362,17 @@ class SplitLaunchActivity : Activity() {
         pkg1: String?,
         pkg2: String,
         app1Ok: Boolean,
+        launchStartWallMs: Long,
+        launchStartElapsedMs: Long,
         waitMs: Long,
         triggerInfo: String,
+        pkg1EventsLog: String,
         useAdjacent: Boolean,
         useMultipleTask: Boolean,
         useBounds: Boolean,
         verticalSplit: Boolean,
         useNewTask: Boolean,
+        useWindowingMode: Boolean,
         trySplitAction: Boolean,
         diagResult: String
     ) {
@@ -286,17 +396,76 @@ class SplitLaunchActivity : Activity() {
                 useMultipleTask = useMultipleTask,
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
-                useNewTask = useNewTask
+                useNewTask = useNewTask,
+                useWindowingMode = useWindowingMode
             )
-            saveSummary(
-                prefs = prefs,
-                configLine = configLine,
-                appsLine = "Apps: ${pkg1 ?: "-"} ($app1Ok) -> $pkg2 ($app2Ok)",
-                triggerInfo = triggerInfo,
-                splitIntentResult = splitIntentResult,
-                diagResult = diagResult
-            )
-            finish()
+
+            val canObservePost = hasUsageStatsPermission()
+            val usm = if (canObservePost) {
+                getSystemService(USAGE_STATS_SERVICE) as? UsageStatsManager
+            } else {
+                null
+            }
+            val postSeenKeys = mutableSetOf<String>()
+            val postEvents = mutableListOf<RecordedEvent>()
+            val watchedPkgs = buildSet {
+                if (!pkg1.isNullOrBlank()) add(pkg1)
+                add(pkg2)
+            }
+
+            if (usm != null) {
+                postEvents.addAll(
+                    pollEventsForPackages(
+                        usm = usm,
+                        targetPkgs = watchedPkgs,
+                        sinceWallMs = launchStartWallMs - 300L,
+                        endWallMs = System.currentTimeMillis(),
+                        launchStartWallMs = launchStartWallMs,
+                        launchStartElapsedMs = launchStartElapsedMs,
+                        seenKeys = postSeenKeys
+                    )
+                )
+            }
+
+            val finishAndSave = {
+                val postSummary = if (usm != null) {
+                    formatEventsLog("Eventos pkg1+pkg2", postEvents)
+                } else {
+                    "Eventos pkg1+pkg2: sin permiso UsageStats"
+                }
+                saveSummary(
+                    prefs = prefs,
+                    configLine = configLine,
+                    appsLine = "Apps: ${pkg1 ?: "-"} ($app1Ok) -> $pkg2 ($app2Ok)",
+                    triggerInfo = triggerInfo,
+                    pkg1EventsLog = pkg1EventsLog,
+                    postEventsLog = postSummary,
+                    splitIntentResult = splitIntentResult,
+                    diagResult = diagResult
+                )
+                finish()
+            }
+
+            if (usm != null) {
+                val observeRun = Runnable {
+                    postEvents.addAll(
+                        pollEventsForPackages(
+                            usm = usm,
+                            targetPkgs = watchedPkgs,
+                            sinceWallMs = launchStartWallMs - 300L,
+                            endWallMs = System.currentTimeMillis(),
+                            launchStartWallMs = launchStartWallMs,
+                            launchStartElapsedMs = launchStartElapsedMs,
+                            seenKeys = postSeenKeys
+                        )
+                    )
+                    finishAndSave()
+                }
+                postObserveRunnable = observeRun
+                handler.postDelayed(observeRun, POST_SECOND_OBSERVE_MS)
+            } else {
+                finishAndSave()
+            }
         }
 
         secondLaunchRunnable = launchSecondRun
@@ -307,6 +476,7 @@ class SplitLaunchActivity : Activity() {
         pollRunnable?.let { handler.removeCallbacks(it) }
         secondLaunchRunnable?.let { handler.removeCallbacks(it) }
         splitActionRunnable?.let { handler.removeCallbacks(it) }
+        postObserveRunnable?.let { handler.removeCallbacks(it) }
         super.onDestroy()
     }
 
@@ -334,6 +504,8 @@ class SplitLaunchActivity : Activity() {
         configLine: String,
         appsLine: String,
         triggerInfo: String,
+        pkg1EventsLog: String,
+        postEventsLog: String,
         splitIntentResult: String,
         diagResult: String
     ) {
@@ -341,6 +513,8 @@ class SplitLaunchActivity : Activity() {
             appendLine(configLine)
             appendLine(appsLine)
             appendLine("Disparo: $triggerInfo")
+            appendLine(pkg1EventsLog)
+            appendLine(postEventsLog)
             appendLine("Intent split: $splitIntentResult")
             append(diagResult)
         }.trim()
@@ -356,7 +530,8 @@ class SplitLaunchActivity : Activity() {
         useMultipleTask: Boolean,
         useBounds: Boolean,
         verticalSplit: Boolean,
-        useNewTask: Boolean
+        useNewTask: Boolean,
+        useWindowingMode: Boolean
     ): Boolean {
         val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
         if (launchIntent == null) {
@@ -375,6 +550,17 @@ class SplitLaunchActivity : Activity() {
         }
 
         val options = ActivityOptions.makeBasic()
+        if (useWindowingMode) {
+            try {
+                val method = ActivityOptions::class.java.getMethod("setLaunchWindowingMode", Int::class.javaPrimitiveType)
+                // 3 = WINDOWING_MODE_SPLIT_SCREEN_PRIMARY, 4 = WINDOWING_MODE_SPLIT_SCREEN_SECONDARY
+                val mode = if (!isSecond) 3 else 4
+                method.invoke(options, mode)
+                Log.d(TAG, "Applied setLaunchWindowingMode($mode) via reflection")
+            } catch (e: Exception) {
+                Log.w(TAG, "setLaunchWindowingMode failed: ${e.message}")
+            }
+        }
         if (useBounds && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             val metrics = resources.displayMetrics
             val w = metrics.widthPixels

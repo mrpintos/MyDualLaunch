@@ -141,6 +141,14 @@ class MainActivity : AppCompatActivity() {
             isChecked = prefs.getBoolean("run_diag", true)
         }
 
+        val cbWindowingMode = CheckBox(this).apply {
+            text = "Usar setLaunchWindowingMode (Primary/Secondary via reflexión)"
+            isChecked = prefs.getBoolean("use_windowing_mode", true)
+        }
+        val cbConfigChange = CheckBox(this).apply {
+            text = "Esperar evento CONFIGURATION_CHANGE (en vez de MOVE_TO_FOREGROUND)"
+            isChecked = prefs.getBoolean("use_config_change", false)
+        }
         val cbWaitUsageStats = CheckBox(this).apply {
             text = "Esperar evento UsageStats + extra ms (si OFF: delay fijo directo)"
             isChecked = prefs.getBoolean("use_usage_stats", true)
@@ -183,6 +191,8 @@ class MainActivity : AppCompatActivity() {
                 .putBoolean("use_new_task", cbNewTask.isChecked)
                 .putBoolean("try_split_action", cbTrySplitAction.isChecked)
                 .putBoolean("run_diag", cbRunDiag.isChecked)
+                .putBoolean("use_windowing_mode", cbWindowingMode.isChecked)
+                .putBoolean("use_config_change", cbConfigChange.isChecked)
                 .putBoolean("use_usage_stats", cbWaitUsageStats.isChecked)
                 .putLong("delay_ms", delayVal)
                 .apply()
@@ -236,6 +246,8 @@ class MainActivity : AppCompatActivity() {
             addView(cbNewTask)
             addView(cbTrySplitAction)
             addView(cbRunDiag)
+            addView(cbWindowingMode)
+            addView(cbConfigChange)
             addView(cbWaitUsageStats)
             addView(tvDelay)
             addView(etDelayMs)
