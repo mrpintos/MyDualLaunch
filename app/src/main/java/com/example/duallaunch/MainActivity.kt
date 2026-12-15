@@ -6,11 +6,16 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
+import android.content.res.Configuration
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.provider.Settings
 import android.text.InputType
+import android.util.TypedValue
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
@@ -53,10 +58,17 @@ class MainActivity : AppCompatActivity() {
         val savedPkg1 = prefs.getString("pkg1", null)
         val savedPkg2 = prefs.getString("pkg2", null)
 
-        val tvApp1 = TextView(this).apply { text = "App 1:" }
+        // --- Encabezados y Selectores de App ---
+        val tvApp1 = TextView(this).apply {
+            text = "Primera Aplicación (Izquierda / Arriba):"
+            setPadding(0, 4, 0, 4)
+        }
         val spinner1 = Spinner(this)
 
-        val tvApp2 = TextView(this).apply { text = "App 2:" }
+        val tvApp2 = TextView(this).apply {
+            text = "Segunda Aplicación (Derecha / Abajo):"
+            setPadding(0, 12, 0, 4)
+        }
         val spinner2 = Spinner(this)
 
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, apps)
@@ -66,9 +78,10 @@ class MainActivity : AppCompatActivity() {
         apps.indexOfFirst { it.packageName == savedPkg1 }.takeIf { it >= 0 }?.let { spinner1.setSelection(it) }
         apps.indexOfFirst { it.packageName == savedPkg2 }.takeIf { it >= 0 }?.let { spinner2.setSelection(it) }
 
+        // --- Slots del Cajón de Aplicaciones ---
         val tvSlotTitle = TextView(this).apply {
-            text = "Slot del cajón de aplicaciones (1-4):"
-            setPadding(0, 16, 0, 4)
+            text = "Asignar pareja a Slot del Cajón del Coche:"
+            setPadding(0, 4, 0, 4)
         }
         spinnerSlot = Spinner(this)
         refreshSlotSpinner(prefs)
@@ -96,8 +109,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // --- Permisos de Uso ---
         tvUsagePermStatus = TextView(this).apply {
-            setPadding(0, 16, 0, 6)
+            setPadding(0, 4, 0, 6)
         }
         val btnOpenUsageSettings = Button(this).apply {
             text = "Abrir ajustes de Acceso al uso"
@@ -107,14 +121,18 @@ class MainActivity : AppCompatActivity() {
         }
         refreshUsagePermStatus()
 
-        val tvOptionsTitle = TextView(this).apply {
-            text = "Opciones de prueba (WindowManager / Split):"
-            setPadding(0, 20, 0, 8)
+        // --- Checkboxes de Opciones y Pruebas ---
+        val cbWindowingMode = CheckBox(this).apply {
+            text = "Usar setLaunchWindowingMode (Primary/Secondary via reflexión)"
+            isChecked = prefs.getBoolean("use_windowing_mode", true)
         }
-
         val cbAdjacent = CheckBox(this).apply {
             text = "FLAG_ACTIVITY_LAUNCH_ADJACENT en 2ª app"
             isChecked = prefs.getBoolean("use_adjacent", true)
+        }
+        val cbNewTask = CheckBox(this).apply {
+            text = "Usar FLAG_ACTIVITY_NEW_TASK"
+            isChecked = prefs.getBoolean("use_new_task", true)
         }
         val cbMultipleTask = CheckBox(this).apply {
             text = "Añadir FLAG_ACTIVITY_MULTIPLE_TASK"
@@ -128,10 +146,6 @@ class MainActivity : AppCompatActivity() {
             text = "Dividir arriba/abajo (si no, izq./der.)"
             isChecked = prefs.getBoolean("vertical_split", false)
         }
-        val cbNewTask = CheckBox(this).apply {
-            text = "Usar FLAG_ACTIVITY_NEW_TASK"
-            isChecked = prefs.getBoolean("use_new_task", true)
-        }
         val cbTrySplitAction = CheckBox(this).apply {
             text = "Probar intent de split tras App 1"
             isChecked = prefs.getBoolean("try_split_action", false)
@@ -140,23 +154,18 @@ class MainActivity : AppCompatActivity() {
             text = "Registrar diagnóstico de intents/actividades"
             isChecked = prefs.getBoolean("run_diag", true)
         }
-
-        val cbWindowingMode = CheckBox(this).apply {
-            text = "Usar setLaunchWindowingMode (Primary/Secondary via reflexión)"
-            isChecked = prefs.getBoolean("use_windowing_mode", true)
+        val cbWaitUsageStats = CheckBox(this).apply {
+            text = "Esperar evento UsageStats + extra ms (si OFF: delay fijo directo)"
+            isChecked = prefs.getBoolean("use_usage_stats", true)
+            setPadding(0, 8, 0, 4)
         }
         val cbConfigChange = CheckBox(this).apply {
             text = "Esperar evento CONFIGURATION_CHANGE (en vez de MOVE_TO_FOREGROUND)"
             isChecked = prefs.getBoolean("use_config_change", false)
         }
-        val cbWaitUsageStats = CheckBox(this).apply {
-            text = "Esperar evento UsageStats + extra ms (si OFF: delay fijo directo)"
-            isChecked = prefs.getBoolean("use_usage_stats", true)
-            setPadding(0, 12, 0, 4)
-        }
 
         val tvDelay = TextView(this).apply {
-            text = "Milisegundos (extra tras evento o delay fijo directo, 0-5000):"
+            text = "Retardo extra (ms, 0-5000):"
             setPadding(0, 8, 0, 4)
         }
         val etDelayMs = EditText(this).apply {
@@ -166,7 +175,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         tvDiagInfo = TextView(this).apply {
-            setPadding(0, 16, 0, 16)
+            setPadding(0, 4, 0, 4)
         }
         refreshDiagSummary()
 
@@ -199,17 +208,6 @@ class MainActivity : AppCompatActivity() {
             return delayVal
         }
 
-        val btnSaveAndPin = Button(this).apply {
-            text = "Guardar y crear acceso directo (anclar)"
-            setOnClickListener {
-                val app1 = spinner1.selectedItem as? AppItem ?: return@setOnClickListener
-                val app2 = spinner2.selectedItem as? AppItem ?: return@setOnClickListener
-
-                saveCurrentConfig(app1, app2)
-                createPinnedShortcut(app1, app2)
-            }
-        }
-
         val btnTestNow = Button(this).apply {
             text = "Probar apertura ahora"
             setOnClickListener {
@@ -224,37 +222,141 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val layout = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(32, 32, 32, 32)
-            addView(tvApp1)
-            addView(spinner1)
-            addView(tvApp2)
-            addView(spinner2)
-            addView(tvSlotTitle)
-            addView(spinnerSlot)
-            addView(btnBindSlot)
-            addView(btnSaveAndPin)
-            addView(btnTestNow)
-            addView(tvUsagePermStatus)
-            addView(btnOpenUsageSettings)
-            addView(tvOptionsTitle)
-            addView(cbAdjacent)
-            addView(cbMultipleTask)
-            addView(cbBounds)
-            addView(cbVertical)
-            addView(cbNewTask)
-            addView(cbTrySplitAction)
-            addView(cbRunDiag)
-            addView(cbWindowingMode)
-            addView(cbConfigChange)
-            addView(cbWaitUsageStats)
-            addView(tvDelay)
-            addView(etDelayMs)
-            addView(tvDiagInfo)
+        val btnSaveAndPin = Button(this).apply {
+            text = "Guardar y crear acceso directo (anclar)"
+            setOnClickListener {
+                val app1 = spinner1.selectedItem as? AppItem ?: return@setOnClickListener
+                val app2 = spinner2.selectedItem as? AppItem ?: return@setOnClickListener
+
+                saveCurrentConfig(app1, app2)
+                createPinnedShortcut(app1, app2)
+            }
         }
 
-        setContentView(ScrollView(this).apply { addView(layout) })
+        // --- Agrupamiento en Cards de la Interfaz ---
+        val headerTitle = TextView(this).apply {
+            text = "Dual Launch — Coche"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+            setTypeface(typeface, Typeface.BOLD)
+            setPadding(8, 0, 0, 4)
+        }
+        val headerSubtitle = TextView(this).apply {
+            text = "Configurador y Lanzador en Pantalla Dividida"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            setPadding(8, 0, 0, 20)
+        }
+
+        val cardApps = createCard("📱 1. Selección de Aplicaciones", tvApp1, spinner1, tvApp2, spinner2)
+        val cardSlots = createCard("📌 2. Slots del Cajón de Aplicaciones", tvSlotTitle, spinnerSlot, btnBindSlot)
+        val cardActions = createCard("🚀 3. Ejecución y Accesos Directos", btnTestNow, btnSaveAndPin)
+        val cardPermissions = createCard("🔑 4. Permisos de Uso (UsageStats)", tvUsagePermStatus, btnOpenUsageSettings)
+        val cardOptions = createCard(
+            "⚙️ 5. Parámetros de Ventana y Sincronización",
+            cbWindowingMode,
+            cbAdjacent,
+            cbNewTask,
+            cbMultipleTask,
+            cbBounds,
+            cbVertical,
+            cbTrySplitAction,
+            cbRunDiag,
+            cbWaitUsageStats,
+            cbConfigChange,
+            tvDelay,
+            etDelayMs
+        )
+        val cardDiag = createCard("📊 6. Último Diagnóstico", tvDiagInfo)
+
+        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+        val contentLayout = if (isLandscape) {
+            LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+
+                val leftColumn = LinearLayout(this@MainActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                        marginEnd = 12
+                    }
+                    addView(cardApps)
+                    addView(cardSlots)
+                    addView(cardActions)
+                    addView(cardPermissions)
+                }
+
+                val rightColumn = LinearLayout(this@MainActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                        marginStart = 12
+                    }
+                    addView(cardOptions)
+                    addView(cardDiag)
+                }
+
+                addView(leftColumn)
+                addView(rightColumn)
+            }
+        } else {
+            LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(cardApps)
+                addView(cardSlots)
+                addView(cardActions)
+                addView(cardPermissions)
+                addView(cardOptions)
+                addView(cardDiag)
+            }
+        }
+
+        val mainContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(24, 24, 24, 24)
+            addView(headerTitle)
+            addView(headerSubtitle)
+            addView(contentLayout)
+        }
+
+        setContentView(ScrollView(this).apply { addView(mainContainer) })
+    }
+
+    private fun createCard(titleText: String, vararg views: View): LinearLayout {
+        val cardLayout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(28, 24, 28, 28)
+
+            val shape = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 24f
+                setColor(0x12888888) // Card background translucent tint
+                setStroke(2, 0x33888888) // Card border stroke
+            }
+            background = shape
+
+            val header = TextView(this@MainActivity).apply {
+                text = titleText
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                setTypeface(typeface, Typeface.BOLD)
+                setPadding(0, 0, 0, 16)
+            }
+            addView(header)
+
+            for (v in views) {
+                addView(v)
+            }
+        }
+
+        val wrapper = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                setMargins(0, 0, 0, 20)
+            }
+            layoutParams = params
+            addView(cardLayout)
+        }
+        return wrapper
     }
 
     private fun refreshSlotSpinner(prefs: SharedPreferences, keepSelection: Int = 0) {
