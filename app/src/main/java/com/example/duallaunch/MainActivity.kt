@@ -283,15 +283,22 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        val pageBgColor = if (isDarkMode) Color.parseColor("#090D16") else Color.parseColor("#F1F5F9")
+
         val mainContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(28, 28, 28, 28)
+            setBackgroundColor(pageBgColor)
             addView(headerTitle)
             addView(headerSubtitle)
             addView(contentLayout)
         }
 
-        setContentView(ScrollView(this).apply { addView(mainContainer) })
+        setContentView(ScrollView(this).apply {
+            isFillViewport = true
+            setBackgroundColor(pageBgColor)
+            addView(mainContainer)
+        })
     }
 
     private fun createCardRow(leftCard: View, rightCard: View): LinearLayout {
@@ -325,14 +332,17 @@ class MainActivity : AppCompatActivity() {
                 shape = GradientDrawable.RECTANGLE
                 cornerRadius = 32f
                 if (isDarkMode) {
-                    setColor(Color.parseColor("#1E293B"))
-                    setStroke(2, Color.parseColor("#334155"))
+                    setColor(Color.parseColor("#1E2A3C"))
+                    setStroke(2, Color.parseColor("#33435C"))
                 } else {
                     setColor(Color.parseColor("#FFFFFF"))
-                    setStroke(2, Color.parseColor("#E2E8F0"))
+                    setStroke(2, Color.parseColor("#CBD5E1"))
                 }
             }
             background = bgShape
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                elevation = if (isDarkMode) 4f else 8f
+            }
 
             val header = TextView(this@MainActivity).apply {
                 text = titleText
