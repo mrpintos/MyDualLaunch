@@ -1,4 +1,4 @@
-# DualLaunch v0.1.0 — Lanzador en pantalla dividida para unidades Android de coche
+# DualLaunch v0.2.0 — Lanzador en pantalla dividida para unidades Android de coche
 
 **DualLaunch** es una aplicación Android diseñada para automatizar la apertura simultánea de dos aplicaciones en modo de pantalla dividida (split screen) en pantallas multimedia de vehículos (por ejemplo, Navegación + Música), evitando tener que lanzar y acoplar manualmente las ventanas en cada trayecto.
 
@@ -10,7 +10,7 @@ La aplicación actúa como un centro de configuración y gestión de accesos dir
 
 1. **Configuración de parejas de apps:** Permite seleccionar la **App 1** (lado izquierdo o superior) y la **App 2** (lado derecho o inferior).
 2. **Lanzamiento directo o mediante accesos directos:** Puedes probar la apertura en tiempo real, anclar un acceso directo en el escritorio del coche o asociar la pareja a cualquiera de los **4 Slots del cajón de aplicaciones del sistema**.
-3. **Ajuste fino del comportamiento de ventana:** Incluye opciones avanzadas para ajustar banderas de Intent (`FLAG_ACTIVITY_LAUNCH_ADJACENT`, `FLAG_ACTIVITY_NEW_TASK`), modos de ventana nativos (`setLaunchWindowingMode`) y sincronización por eventos del sistema (`UsageStatsManager`).
+3. **Ajuste fino del comportamiento de ventana:** Incluye opciones avanzadas para ajustar banderas de Intent (`FLAG_ACTIVITY_LAUNCH_ADJACENT`, `FLAG_ACTIVITY_NEW_TASK`), modos de ventana nativos (`setLaunchWindowingMode`), permiso de sistema privilegiado (`MANAGE_ACTIVITY_TASKS`) y sincronización por eventos del sistema (`UsageStatsManager`).
 
 ---
 
