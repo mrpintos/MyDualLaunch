@@ -24,7 +24,6 @@ class SplitLaunchActivity : Activity() {
         private const val TAG = "DualLaunchDiag"
         private const val POLL_INTERVAL_MS = 50L
         private const val USAGE_TIMEOUT_MS = 2200L
-        private const val POST_SECOND_OBSERVE_MS = 600L
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -76,10 +75,10 @@ class SplitLaunchActivity : Activity() {
         val useNewTask = prefs.getBoolean("use_new_task", true)
         val runDiag = prefs.getBoolean("run_diag", true)
         val trySplitAction = prefs.getBoolean("try_split_action", false)
-        val useWindowingMode = prefs.getBoolean("use_windowing_mode", true)
+        val useWindowingMode = prefs.getBoolean("use_windowing_mode", false)
         val useConfigChange = prefs.getBoolean("use_config_change", false)
         val useUsageStats = prefs.getBoolean("use_usage_stats", true)
-        val delayMs = prefs.getLong("delay_ms", 150L).coerceIn(0L, 5000L)
+        val delayMs = prefs.getLong("delay_ms", 600L).coerceIn(0L, 5000L)
 
         val modeLabel = if (useUsageStats) {
             val evLabel = if (useConfigChange) "CONFIG" else "FG"
@@ -389,6 +388,8 @@ class SplitLaunchActivity : Activity() {
         }
 
         val launchSecondRun = Runnable {
+            val app2LaunchElapsedMs = SystemClock.elapsedRealtime()
+
             val app2Ok = launchApp(
                 packageName = pkg2,
                 isSecond = true,
@@ -413,19 +414,7 @@ class SplitLaunchActivity : Activity() {
                 add(pkg2)
             }
 
-            if (usm != null) {
-                postEvents.addAll(
-                    pollEventsForPackages(
-                        usm = usm,
-                        targetPkgs = watchedPkgs,
-                        sinceWallMs = launchStartWallMs - 300L,
-                        endWallMs = System.currentTimeMillis(),
-                        launchStartWallMs = launchStartWallMs,
-                        launchStartElapsedMs = launchStartElapsedMs,
-                        seenKeys = postSeenKeys
-                    )
-                )
-            }
+            var retrySummary = "retry=0"
 
             val finishAndSave = {
                 val postSummary = if (usm != null) {
@@ -435,7 +424,7 @@ class SplitLaunchActivity : Activity() {
                 }
                 saveSummary(
                     prefs = prefs,
-                    configLine = configLine,
+                    configLine = "$configLine | $retrySummary",
                     appsLine = "Apps: ${pkg1 ?: "-"} ($app1Ok) -> $pkg2 ($app2Ok)",
                     triggerInfo = triggerInfo,
                     pkg1EventsLog = pkg1EventsLog,
@@ -447,9 +436,14 @@ class SplitLaunchActivity : Activity() {
             }
 
             if (usm != null) {
-                val observeRun = Runnable {
-                    postEvents.addAll(
-                        pollEventsForPackages(
+                var pollCount = 0
+                val maxPolls = 12 // 12 * 150ms = 1800ms
+                var retryExecuted = false
+
+                val observeRunnable = object : Runnable {
+                    override fun run() {
+                        pollCount++
+                        val newEvents = pollEventsForPackages(
                             usm = usm,
                             targetPkgs = watchedPkgs,
                             sinceWallMs = launchStartWallMs - 300L,
@@ -458,11 +452,43 @@ class SplitLaunchActivity : Activity() {
                             launchStartElapsedMs = launchStartElapsedMs,
                             seenKeys = postSeenKeys
                         )
-                    )
-                    finishAndSave()
+                        postEvents.addAll(newEvents)
+
+                        val pkg2Fg = postEvents.any { it.pkgShort == shortenClassName(pkg2, pkg2) && it.eventName == "MOVE_TO_FOREGROUND" }
+                        val pkg1BgAfterPkg2 = postEvents.any {
+                            it.pkgShort == shortenClassName(pkg1 ?: "", pkg1) &&
+                                    (it.eventName == "MOVE_TO_BACKGROUND" || it.eventName == "ACTIVITY_PAUSED") &&
+                                    it.elapsedMs >= (app2LaunchElapsedMs - launchStartElapsedMs)
+                        }
+
+                        if (!retryExecuted && (pkg1BgAfterPkg2 || (!pkg2Fg && pollCount >= 6))) {
+                            retryExecuted = true
+                            retrySummary = "retry=1 (re-enfoque ADJACENT tras desplazamiento/falta FG)"
+                            Log.w(TAG, "Ejecutando 1 reintento controlado: retry=1 para $pkg2")
+
+                            // Single controlled retry without MULTIPLE_TASK or CLEAR_TOP to avoid duplicates
+                            launchApp(
+                                packageName = pkg2,
+                                isSecond = true,
+                                useAdjacent = true,
+                                useMultipleTask = false,
+                                useBounds = useBounds,
+                                verticalSplit = verticalSplit,
+                                useNewTask = useNewTask,
+                                useWindowingMode = false // Clean mode for ZQ9109 retry
+                            )
+                        }
+
+                        if (pollCount < maxPolls && (!pkg2Fg || retryExecuted)) {
+                            handler.postDelayed(this, 150L)
+                        } else {
+                            finishAndSave()
+                        }
+                    }
                 }
-                postObserveRunnable = observeRun
-                handler.postDelayed(observeRun, POST_SECOND_OBSERVE_MS)
+
+                postObserveRunnable = observeRunnable
+                handler.postDelayed(observeRunnable, 150L)
             } else {
                 finishAndSave()
             }

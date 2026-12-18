@@ -119,7 +119,7 @@ class MainActivity : AppCompatActivity() {
         // --- Checkboxes de Opciones y Pruebas ---
         val cbWindowingMode = createStyledCheckBox(
             "Usar setLaunchWindowingMode (Primary/Secondary via reflexión)",
-            prefs.getBoolean("use_windowing_mode", true)
+            prefs.getBoolean("use_windowing_mode", false)
         )
         val cbAdjacent = createStyledCheckBox(
             "FLAG_ACTIVITY_LAUNCH_ADJACENT en 2ª app",
@@ -161,7 +161,7 @@ class MainActivity : AppCompatActivity() {
         val tvDelay = createLabelText("Retardo extra (ms, 0-5000):", topPadding = 12)
         val etDelayMs = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_NUMBER
-            val savedDelay = prefs.getLong("delay_ms", 150L).coerceIn(0L, 5000L)
+            val savedDelay = prefs.getLong("delay_ms", 600L).coerceIn(0L, 5000L)
             setText(savedDelay.toString())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setTextColor(if (isDarkMode) Color.WHITE else Color.BLACK)
