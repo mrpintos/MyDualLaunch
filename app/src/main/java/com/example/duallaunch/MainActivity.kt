@@ -40,6 +40,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var apps: List<AppItem>
     private lateinit var tvDiagInfo: TextView
     private lateinit var tvUsagePermStatus: TextView
+    private lateinit var tvAccessibilityPermStatus: TextView
     private lateinit var spinnerSlot: Spinner
 
     private var isDarkMode = false
@@ -116,7 +117,22 @@ class MainActivity : AppCompatActivity() {
         }
         refreshUsagePermStatus()
 
+        // --- Permiso de Accesibilidad ---
+        tvAccessibilityPermStatus = TextView(this).apply {
+            setPadding(24, 16, 24, 16)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            setTypeface(typeface, Typeface.BOLD)
+        }
+        val btnOpenAccessibilitySettings = createStyledButton("Abrir ajustes de Accesibilidad", isPrimary = false) {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
+        refreshAccessibilityPermStatus()
+
         // --- Checkboxes de Opciones y Pruebas ---
+        val cbUseAccessibility = createStyledCheckBox(
+            "Usar Servicio de Accesibilidad para dividir pantalla (si está concedido)",
+            prefs.getBoolean("use_accessibility", false)
+        )
         val cbWindowingMode = createStyledCheckBox(
             "Usar setLaunchWindowingMode (Primary/Secondary via reflexión)",
             prefs.getBoolean("use_windowing_mode", false)
@@ -189,6 +205,7 @@ class MainActivity : AppCompatActivity() {
             prefs.edit()
                 .putString("pkg1", app1.packageName)
                 .putString("pkg2", app2.packageName)
+                .putBoolean("use_accessibility", cbUseAccessibility.isChecked)
                 .putBoolean("use_adjacent", cbAdjacent.isChecked)
                 .putBoolean("use_multiple_task", cbMultipleTask.isChecked)
                 .putBoolean("use_bounds", cbBounds.isChecked)
@@ -242,8 +259,10 @@ class MainActivity : AppCompatActivity() {
         val cardSlots = createCard("📌 2. Slots del Cajón de Aplicaciones", tvSlotTitle, spinnerSlotContainer, btnBindSlot)
         val cardActions = createCard("🚀 3. Ejecución y Accesos Directos", btnTestNow, btnSaveAndPin)
         val cardPermissions = createCard("🔑 4. Permisos de Uso (UsageStats)", tvUsagePermStatus, btnOpenUsageSettings)
+        val cardAccessibility = createCard("🔑 5. Permiso de Accesibilidad (AccessibilityService)", tvAccessibilityPermStatus, btnOpenAccessibilitySettings)
         val cardOptions = createCard(
-            "⚙️ 5. Parámetros de Ventana y Sincronización",
+            "⚙️ 6. Parámetros de Ventana y Sincronización",
+            cbUseAccessibility,
             cbWindowingMode,
             cbAdjacent,
             cbNewTask,
@@ -257,7 +276,7 @@ class MainActivity : AppCompatActivity() {
             tvDelay,
             etDelayContainer
         )
-        val cardDiag = createCard("📊 6. Último Diagnóstico", tvDiagInfo)
+        val cardDiag = createCard("📊 7. Último Diagnóstico", tvDiagInfo)
 
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
@@ -269,7 +288,9 @@ class MainActivity : AppCompatActivity() {
                 // Fila 2: 3 y 4
                 addView(createCardRow(cardActions, cardPermissions))
                 // Fila 3: 5 y 6
-                addView(createCardRow(cardOptions, cardDiag))
+                addView(createCardRow(cardAccessibility, cardOptions))
+                // Fila 4: 7
+                addView(cardDiag)
             }
         } else {
             LinearLayout(this).apply {
@@ -278,6 +299,7 @@ class MainActivity : AppCompatActivity() {
                 addView(cardSlots)
                 addView(cardActions)
                 addView(cardPermissions)
+                addView(cardAccessibility)
                 addView(cardOptions)
                 addView(cardDiag)
             }
@@ -498,6 +520,30 @@ class MainActivity : AppCompatActivity() {
         }
         if (::tvUsagePermStatus.isInitialized) {
             refreshUsagePermStatus()
+        }
+        if (::tvAccessibilityPermStatus.isInitialized) {
+            refreshAccessibilityPermStatus()
+        }
+    }
+
+    private fun refreshAccessibilityPermStatus() {
+        val granted = DualLaunchAccessibilityService.isAccessibilityEnabled(this)
+        if (granted) {
+            tvAccessibilityPermStatus.text = "Servicio de Accesibilidad: ACTIVO / CONCEDIDO"
+            tvAccessibilityPermStatus.setTextColor(if (isDarkMode) Color.parseColor("#4ADE80") else Color.parseColor("#15803D"))
+            tvAccessibilityPermStatus.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 16f
+                setColor(if (isDarkMode) Color.parseColor("#064E3B") else Color.parseColor("#E6F4EA"))
+            }
+        } else {
+            tvAccessibilityPermStatus.text = "Servicio de Accesibilidad: NO ACTIVO"
+            tvAccessibilityPermStatus.setTextColor(if (isDarkMode) Color.parseColor("#F87171") else Color.parseColor("#B91C1C"))
+            tvAccessibilityPermStatus.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 16f
+                setColor(if (isDarkMode) Color.parseColor("#7F1D1D") else Color.parseColor("#FCE8E6"))
+            }
         }
     }
 

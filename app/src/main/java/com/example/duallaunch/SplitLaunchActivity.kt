@@ -18,12 +18,66 @@ import android.os.SystemClock
 import android.util.Log
 import android.widget.Toast
 
+enum class SplitState {
+    IDLE,
+    LAUNCHING_APP1,
+    SPLITTING,
+    COOLDOWN,
+    ERROR
+}
+
+object SplitStateGuard {
+    @Volatile
+    var currentState: SplitState = SplitState.IDLE
+        private set
+
+    private var lastStateChangeMs: Long = 0L
+
+    @Synchronized
+    fun tryAcquireLaunch(): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        if (currentState != SplitState.IDLE) {
+            if (now - lastStateChangeMs > 8000L) {
+                Log.w("DualLaunchDiag", "[GUARD] Forcing reset from stale state $currentState")
+                currentState = SplitState.IDLE
+            } else {
+                return false
+            }
+        }
+        currentState = SplitState.LAUNCHING_APP1
+        lastStateChangeMs = now
+        return true
+    }
+
+    @Synchronized
+    fun transitionTo(newState: SplitState) {
+        lastStateChangeMs = SystemClock.elapsedRealtime()
+        Log.i("DualLaunchDiag", "[STATE] $currentState -> $newState")
+        currentState = newState
+    }
+
+    @Synchronized
+    fun releaseWithCooldown(handler: Handler, cooldownMs: Long = 1000L) {
+        transitionTo(SplitState.COOLDOWN)
+        handler.postDelayed({
+            synchronized(this) {
+                if (currentState == SplitState.COOLDOWN) {
+                    currentState = SplitState.IDLE
+                    lastStateChangeMs = SystemClock.elapsedRealtime()
+                    Log.i("DualLaunchDiag", "[STATE] COOLDOWN -> IDLE")
+                }
+            }
+        }, cooldownMs)
+    }
+}
+
 class SplitLaunchActivity : Activity() {
 
     companion object {
         private const val TAG = "DualLaunchDiag"
         private const val POLL_INTERVAL_MS = 50L
         private const val USAGE_TIMEOUT_MS = 2200L
+        private const val DEFAULT_APP1_MARGIN_MS = 300L
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -42,6 +96,20 @@ class SplitLaunchActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Debounce / StateGuard check to block concurrent executions
+        if (!SplitStateGuard.tryAcquireLaunch()) {
+            val blockedState = SplitStateGuard.currentState
+            Log.w(TAG, "[ABORT] Concurrent execution blocked by StateGuard (state=$blockedState)")
+            val prefs = getSharedPreferences("dual_launch_prefs", MODE_PRIVATE)
+            prefs.edit().putString(
+                "last_diag_summary",
+                "[ABORT] Ejecución concurrente bloqueada por StateGuard (estado=$blockedState)"
+            ).apply()
+            Toast.makeText(this, "Ejecución concurrente bloqueada por seguridad", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+
         val prefs = getSharedPreferences("dual_launch_prefs", MODE_PRIVATE)
         val slotNum = detectSlotNumber()
 
@@ -59,6 +127,8 @@ class SplitLaunchActivity : Activity() {
                     "Slot $slotNum sin configurar. Abre Dual Launch MVP para vincular apps.",
                     Toast.LENGTH_LONG
                 ).show()
+                SplitStateGuard.transitionTo(SplitState.ERROR)
+                SplitStateGuard.releaseWithCooldown(handler, 500L)
                 finish()
                 return
             }
@@ -67,6 +137,9 @@ class SplitLaunchActivity : Activity() {
             pkg2 = intent.getStringExtra("pkg2") ?: prefs.getString("pkg2", null)
             sourceLabel = if (intent.hasExtra("pkg1")) "Directo/Shortcut" else "Prefs"
         }
+
+        val useAccessibility = prefs.getBoolean("use_accessibility", false)
+        val canUseAccessibility = useAccessibility && DualLaunchAccessibilityService.isServiceRunning()
 
         val useAdjacent = prefs.getBoolean("use_adjacent", true)
         val useMultipleTask = prefs.getBoolean("use_multiple_task", false)
@@ -78,7 +151,9 @@ class SplitLaunchActivity : Activity() {
         val useWindowingMode = prefs.getBoolean("use_windowing_mode", false)
         val useConfigChange = prefs.getBoolean("use_config_change", false)
         val useUsageStats = prefs.getBoolean("use_usage_stats", true)
-        val delayMs = prefs.getLong("delay_ms", 600L).coerceIn(0L, 5000L)
+        val delayMs = prefs.getLong("delay_ms", DEFAULT_APP1_MARGIN_MS).coerceIn(0L, 2000L)
+
+        val multiWindowBefore = isInMultiWindowMode
 
         val modeLabel = if (useUsageStats) {
             val evLabel = if (useConfigChange) "CONFIG" else "FG"
@@ -86,11 +161,13 @@ class SplitLaunchActivity : Activity() {
         } else {
             "FIXED_${delayMs}ms"
         }
-        val configLine = "Cfg [$sourceLabel]: mode=$modeLabel | ADJ=${onOff(useAdjacent)} | " +
-                "WIN_MODE=${onOff(useWindowingMode)} | " +
-                "MULT=${onOff(useMultipleTask)} | BOUNDS=${onOff(useBounds)} | " +
-                "VERT=${onOff(verticalSplit)} | NEWTASK=${onOff(useNewTask)} | " +
+        val configLine = "Cfg [$sourceLabel]: mode=$modeLabel | multiWinBefore=$multiWindowBefore | " +
+                "ACCESSIBILITY=${onOff(canUseAccessibility)} | ADJ=${onOff(useAdjacent)} | " +
+                "WIN_MODE=${onOff(useWindowingMode)} | MULT=${onOff(useMultipleTask)} | " +
+                "BOUNDS=${onOff(useBounds)} | VERT=${onOff(verticalSplit)} | NEWTASK=${onOff(useNewTask)} | " +
                 "SPLIT_INTENT=${onOff(trySplitAction)}"
+
+        Log.i(TAG, "[START] pkg1=$pkg1, pkg2=$pkg2, source=$sourceLabel, multiWindowBefore=$multiWindowBefore, delayMs=$delayMs, accessibility=$canUseAccessibility")
 
         val diagResult = if (runDiag) {
             dumpFirmwareSplitCandidates()
@@ -117,6 +194,7 @@ class SplitLaunchActivity : Activity() {
         }
 
         if (pkg2.isNullOrBlank()) {
+            Log.i(TAG, "[FINISH] Single app launch. pkg1=$pkg1, app1Ok=$app1Ok")
             saveSummary(
                 prefs = prefs,
                 configLine = configLine,
@@ -127,6 +205,7 @@ class SplitLaunchActivity : Activity() {
                 splitIntentResult = "No solicitado",
                 diagResult = diagResult
             )
+            SplitStateGuard.releaseWithCooldown(handler, 500L)
             finish()
             return
         }
@@ -154,6 +233,7 @@ class SplitLaunchActivity : Activity() {
                 useWindowingMode = useWindowingMode,
                 useConfigChange = useConfigChange,
                 trySplitAction = trySplitAction,
+                canUseAccessibility = canUseAccessibility,
                 diagResult = diagResult
             )
         } else {
@@ -176,6 +256,7 @@ class SplitLaunchActivity : Activity() {
                 useNewTask = useNewTask,
                 useWindowingMode = useWindowingMode,
                 trySplitAction = trySplitAction,
+                canUseAccessibility = canUseAccessibility,
                 diagResult = diagResult
             )
         }
@@ -209,6 +290,7 @@ class SplitLaunchActivity : Activity() {
         useWindowingMode: Boolean,
         useConfigChange: Boolean,
         trySplitAction: Boolean,
+        canUseAccessibility: Boolean,
         diagResult: String
     ) {
         val usageStatsManager = getSystemService(USAGE_STATS_SERVICE) as? UsageStatsManager
@@ -254,12 +336,13 @@ class SplitLaunchActivity : Activity() {
                 val detected = firstDetectedMs != null
                 if (detected || elapsedSinceLaunch >= USAGE_TIMEOUT_MS) {
                     triggered = true
+                    SplitStateGuard.transitionTo(SplitState.SPLITTING)
                     val reason = if (detected) {
-                        "$targetEvName [$firstDetectedClass] en ${firstDetectedMs}ms + ${extraDelayMs}ms"
+                        "$targetEvName [$firstDetectedClass] en ${firstDetectedMs}ms + ${extraDelayMs}ms margin"
                     } else {
-                        "TIMEOUT (${elapsedSinceLaunch}ms) + ${extraDelayMs}ms"
+                        "TIMEOUT (${elapsedSinceLaunch}ms) + ${extraDelayMs}ms margin"
                     }
-                    Log.i(TAG, "UsageStats trigger: $reason")
+                    Log.i(TAG, "[WAIT_COMPLETE] $reason. Transitioning to SPLITTING")
 
                     val pkg1EventsSummary = formatEventsLog("Eventos pkg1", collectedPkg1Events)
                     scheduleSecondApp(
@@ -280,6 +363,7 @@ class SplitLaunchActivity : Activity() {
                         useNewTask = useNewTask,
                         useWindowingMode = useWindowingMode,
                         trySplitAction = trySplitAction,
+                        canUseAccessibility = canUseAccessibility,
                         diagResult = diagResult
                     )
                 } else {
@@ -373,6 +457,7 @@ class SplitLaunchActivity : Activity() {
         useNewTask: Boolean,
         useWindowingMode: Boolean,
         trySplitAction: Boolean,
+        canUseAccessibility: Boolean,
         diagResult: String
     ) {
         var splitIntentResult = "No solicitado"
@@ -388,7 +473,15 @@ class SplitLaunchActivity : Activity() {
         }
 
         val launchSecondRun = Runnable {
-            val app2LaunchElapsedMs = SystemClock.elapsedRealtime()
+            if (isFinishing) return@Runnable
+
+            val multiWindowMid = isInMultiWindowMode
+            Log.i(TAG, "[SPLIT] Launching pkg2=$pkg2 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=$multiWindowMid")
+
+            if (canUseAccessibility) {
+                val accOk = DualLaunchAccessibilityService.toggleSplitScreen()
+                Log.i(TAG, "[ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=$accOk")
+            }
 
             val app2Ok = launchApp(
                 packageName = pkg2,
@@ -414,17 +507,24 @@ class SplitLaunchActivity : Activity() {
                 add(pkg2)
             }
 
-            var retrySummary = "retry=0"
-
             val finishAndSave = {
+                val multiWindowAfter = isInMultiWindowMode
+                val totalElapsed = SystemClock.elapsedRealtime() - launchStartElapsedMs
                 val postSummary = if (usm != null) {
                     formatEventsLog("Eventos pkg1+pkg2", postEvents)
                 } else {
                     "Eventos pkg1+pkg2: sin permiso UsageStats"
                 }
+
+                val finalStatus = if (app2Ok) "SUCCESS" else "ERROR_APP2_LAUNCH_FAILED"
+                Log.i(
+                    TAG,
+                    "[FINISH] Status=$finalStatus, totalElapsedMs=${totalElapsed}ms, multiWindowAfter=$multiWindowAfter"
+                )
+
                 saveSummary(
                     prefs = prefs,
-                    configLine = "$configLine | $retrySummary",
+                    configLine = "$configLine | multiWinAfter=$multiWindowAfter",
                     appsLine = "Apps: ${pkg1 ?: "-"} ($app1Ok) -> $pkg2 ($app2Ok)",
                     triggerInfo = triggerInfo,
                     pkg1EventsLog = pkg1EventsLog,
@@ -432,18 +532,16 @@ class SplitLaunchActivity : Activity() {
                     splitIntentResult = splitIntentResult,
                     diagResult = diagResult
                 )
+
+                SplitStateGuard.releaseWithCooldown(handler, 1000L)
                 finish()
             }
 
             if (usm != null) {
-                var pollCount = 0
-                val maxPolls = 12 // 12 * 150ms = 1800ms
-                var retryExecuted = false
-
-                val observeRunnable = object : Runnable {
-                    override fun run() {
-                        pollCount++
-                        val newEvents = pollEventsForPackages(
+                val observeRun = Runnable {
+                    if (isFinishing) return@Runnable
+                    postEvents.addAll(
+                        pollEventsForPackages(
                             usm = usm,
                             targetPkgs = watchedPkgs,
                             sinceWallMs = launchStartWallMs - 300L,
@@ -452,43 +550,11 @@ class SplitLaunchActivity : Activity() {
                             launchStartElapsedMs = launchStartElapsedMs,
                             seenKeys = postSeenKeys
                         )
-                        postEvents.addAll(newEvents)
-
-                        val pkg2Fg = postEvents.any { it.pkgShort == shortenClassName(pkg2, pkg2) && it.eventName == "MOVE_TO_FOREGROUND" }
-                        val pkg1BgAfterPkg2 = postEvents.any {
-                            it.pkgShort == shortenClassName(pkg1 ?: "", pkg1) &&
-                                    (it.eventName == "MOVE_TO_BACKGROUND" || it.eventName == "ACTIVITY_PAUSED") &&
-                                    it.elapsedMs >= (app2LaunchElapsedMs - launchStartElapsedMs)
-                        }
-
-                        if (!retryExecuted && (pkg1BgAfterPkg2 || (!pkg2Fg && pollCount >= 6))) {
-                            retryExecuted = true
-                            retrySummary = "retry=1 (re-enfoque ADJACENT tras desplazamiento/falta FG)"
-                            Log.w(TAG, "Ejecutando 1 reintento controlado: retry=1 para $pkg2")
-
-                            // Single controlled retry without MULTIPLE_TASK or CLEAR_TOP to avoid duplicates
-                            launchApp(
-                                packageName = pkg2,
-                                isSecond = true,
-                                useAdjacent = true,
-                                useMultipleTask = false,
-                                useBounds = useBounds,
-                                verticalSplit = verticalSplit,
-                                useNewTask = useNewTask,
-                                useWindowingMode = false // Clean mode for ZQ9109 retry
-                            )
-                        }
-
-                        if (pollCount < maxPolls && (!pkg2Fg || retryExecuted)) {
-                            handler.postDelayed(this, 150L)
-                        } else {
-                            finishAndSave()
-                        }
-                    }
+                    )
+                    finishAndSave()
                 }
-
-                postObserveRunnable = observeRunnable
-                handler.postDelayed(observeRunnable, 150L)
+                postObserveRunnable = observeRun
+                handler.postDelayed(observeRun, 400L)
             } else {
                 finishAndSave()
             }
@@ -503,6 +569,10 @@ class SplitLaunchActivity : Activity() {
         secondLaunchRunnable?.let { handler.removeCallbacks(it) }
         splitActionRunnable?.let { handler.removeCallbacks(it) }
         postObserveRunnable?.let { handler.removeCallbacks(it) }
+
+        if (isFinishing && SplitStateGuard.currentState != SplitState.COOLDOWN && SplitStateGuard.currentState != SplitState.IDLE) {
+            SplitStateGuard.releaseWithCooldown(handler, 800L)
+        }
         super.onDestroy()
     }
 
@@ -561,7 +631,7 @@ class SplitLaunchActivity : Activity() {
     ): Boolean {
         val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
         if (launchIntent == null) {
-            Log.w(TAG, "No launch intent for package=$packageName")
+            Log.w(TAG, "[LAUNCH_ERROR] No launch intent for package=$packageName")
             return false
         }
 
