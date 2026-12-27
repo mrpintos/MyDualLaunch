@@ -37,7 +37,6 @@
             android:name=".SplitLaunchActivity"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <activity-alias

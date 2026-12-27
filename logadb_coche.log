@@ -1,0 +1,1015 @@
+mrpintos@mrpintos-OMEN-ubuntu-26:~/AndroidStudioProjects/MyDualLaunch$ adb shell settings put secure enabled_accessibility_services com.example.duallaunch/.DualLaunchAccessibilityService
+mrpintos@mrpintos-OMEN-ubuntu-26:~/AndroidStudioProjects/MyDualLaunch$ adb shell settings put secure accessibility_enabled 1
+mrpintos@mrpintos-OMEN-ubuntu-26:~/AndroidStudioProjects/MyDualLaunch$ adb logcat -v time -s DualLaunchDiag:V AccessibilityService:I
+--------- beginning of main
+12-22 10:14:00.912 I/DualLaunchDiag(17282): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=300, accessibility=false
+12-22 10:14:00.914 D/DualLaunchDiag(17282): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:14:00.916 D/DualLaunchDiag(17282): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:14:00.918 D/DualLaunchDiag(17282): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:14:00.919 D/DualLaunchDiag(17282): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:14:00.921 D/DualLaunchDiag(17282): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:14:00.937 I/DualLaunchDiag(17282): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:14:00.939 I/DualLaunchDiag(17282): Firmware intents:
+12-22 10:14:00.939 I/DualLaunchDiag(17282): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:14:00.939 I/DualLaunchDiag(17282): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:14:00.939 I/DualLaunchDiag(17282): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:14:00.939 I/DualLaunchDiag(17282): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:14:00.939 I/DualLaunchDiag(17282): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:14:00.939 I/DualLaunchDiag(17282): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:14:00.946 D/DualLaunchDiag(17282): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=false vert=false
+12-22 10:14:01.364 D/DualLaunchDiag(17282): pkg1 event @317ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:14:01.365 I/DualLaunchDiag(17282): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:14:01.366 I/DualLaunchDiag(17282): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 317ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:14:01.668 I/DualLaunchDiag(17282): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:14:01.675 D/DualLaunchDiag(17282): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=false vert=false
+12-22 10:14:02.140 I/DualLaunchDiag(17282): [FINISH] Status=SUCCESS, totalElapsedMs=1201ms, multiWindowAfter=false
+12-22 10:14:02.143 I/DualLaunchDiag(17282): Saved summary:
+12-22 10:14:02.143 I/DualLaunchDiag(17282): Cfg [Directo/Shortcut]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=OFF | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=OFF | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=OFF | multiWinAfter=false
+12-22 10:14:02.143 I/DualLaunchDiag(17282): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 10:14:02.143 I/DualLaunchDiag(17282): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 317ms + 300ms margin
+12-22 10:14:02.143 I/DualLaunchDiag(17282): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@317ms
+12-22 10:14:02.143 I/DualLaunchDiag(17282): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@317ms
+12-22 10:14:02.143 I/DualLaunchDiag(17282): Intent split: No solicitado
+12-22 10:14:02.143 I/DualLaunchDiag(17282): Firmware intents:
+12-22 10:14:02.143 I/DualLaunchDiag(17282): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:14:02.143 I/DualLaunchDiag(17282): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:14:02.143 I/DualLaunchDiag(17282): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:14:02.143 I/DualLaunchDiag(17282): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:14:02.143 I/DualLaunchDiag(17282): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:14:02.143 I/DualLaunchDiag(17282): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:14:02.143 I/DualLaunchDiag(17282): [STATE] SPLITTING -> COOLDOWN
+12-22 10:14:03.145 I/DualLaunchDiag(17282): [STATE] COOLDOWN -> IDLE
+12-22 10:30:44.878 I/DualLaunchDiag(17282): [ACCESSIBILITY] DualLaunchAccessibilityService connected
+12-22 10:34:45.036 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:34:53.665 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:34:53.811 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:34:53.833 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:35:04.125 I/DualLaunchDiag(17282): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:35:04.128 D/DualLaunchDiag(17282): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:35:04.129 D/DualLaunchDiag(17282): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:35:04.131 D/DualLaunchDiag(17282): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:35:04.133 D/DualLaunchDiag(17282): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:35:04.135 D/DualLaunchDiag(17282): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:35:04.152 I/DualLaunchDiag(17282): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:35:04.154 I/DualLaunchDiag(17282): Firmware intents:
+12-22 10:35:04.154 I/DualLaunchDiag(17282): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:35:04.154 I/DualLaunchDiag(17282): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:35:04.154 I/DualLaunchDiag(17282): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:35:04.154 I/DualLaunchDiag(17282): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:35:04.154 I/DualLaunchDiag(17282): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:35:04.154 I/DualLaunchDiag(17282): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:35:04.160 D/DualLaunchDiag(17282): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=false vert=false
+12-22 10:35:04.382 D/DualLaunchDiag(17282): pkg1 event @215ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:35:04.383 I/DualLaunchDiag(17282): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:35:04.384 I/DualLaunchDiag(17282): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 215ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:35:04.422 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:35:04.685 I/DualLaunchDiag(17282): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:35:04.687 I/DualLaunchDiag(17282): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:35:04.687 I/DualLaunchDiag(17282): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:35:04.694 D/DualLaunchDiag(17282): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=false vert=false
+12-22 10:35:04.748 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:35:05.146 I/DualLaunchDiag(17282): [FINISH] Status=SUCCESS, totalElapsedMs=992ms, multiWindowAfter=false
+12-22 10:35:05.161 I/DualLaunchDiag(17282): Saved summary:
+12-22 10:35:05.161 I/DualLaunchDiag(17282): Cfg [Directo/Shortcut]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=OFF | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=OFF | multiWinAfter=false
+12-22 10:35:05.161 I/DualLaunchDiag(17282): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 10:35:05.161 I/DualLaunchDiag(17282): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 215ms + 300ms margin
+12-22 10:35:05.161 I/DualLaunchDiag(17282): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@215ms
+12-22 10:35:05.161 I/DualLaunchDiag(17282): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@215ms
+12-22 10:35:05.161 I/DualLaunchDiag(17282): Intent split: No solicitado
+12-22 10:35:05.161 I/DualLaunchDiag(17282): Firmware intents:
+12-22 10:35:05.161 I/DualLaunchDiag(17282): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:35:05.161 I/DualLaunchDiag(17282): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:35:05.161 I/DualLaunchDiag(17282): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:35:05.161 I/DualLaunchDiag(17282): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:35:05.161 I/DualLaunchDiag(17282): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:35:05.161 I/DualLaunchDiag(17282): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:35:05.161 I/DualLaunchDiag(17282): [STATE] SPLITTING -> COOLDOWN
+12-22 10:35:06.162 I/DualLaunchDiag(17282): [STATE] COOLDOWN -> IDLE
+12-22 10:35:06.844 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:35:07.774 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:35:13.958 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:35:14.044 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:35:14.151 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:35:17.664 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:35:17.743 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:35:20.437 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:35:20.513 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:35:20.551 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:35:53.387 I/DualLaunchDiag(17282): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:35:53.389 D/DualLaunchDiag(17282): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:35:53.391 D/DualLaunchDiag(17282): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:35:53.393 D/DualLaunchDiag(17282): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:35:53.394 D/DualLaunchDiag(17282): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:35:53.395 D/DualLaunchDiag(17282): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:35:53.409 I/DualLaunchDiag(17282): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:35:53.410 I/DualLaunchDiag(17282): Firmware intents:
+12-22 10:35:53.410 I/DualLaunchDiag(17282): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:35:53.410 I/DualLaunchDiag(17282): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:35:53.410 I/DualLaunchDiag(17282): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:35:53.410 I/DualLaunchDiag(17282): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:35:53.410 I/DualLaunchDiag(17282): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:35:53.410 I/DualLaunchDiag(17282): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:35:53.416 D/DualLaunchDiag(17282): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:35:53.662 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:35:53.705 D/DualLaunchDiag(17282): pkg1 event @222ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:35:53.706 I/DualLaunchDiag(17282): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:35:53.706 I/DualLaunchDiag(17282): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 222ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:35:53.863 D/DualLaunchDiag(17282): No resolvable split activity found among standard candidates
+12-22 10:35:53.933 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:35:54.009 I/DualLaunchDiag(17282): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:35:54.014 I/DualLaunchDiag(17282): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:35:54.014 I/DualLaunchDiag(17282): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:35:54.030 D/DualLaunchDiag(17282): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:35:54.250 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:35:54.500 I/DualLaunchDiag(17282): [FINISH] Status=SUCCESS, totalElapsedMs=1088ms, multiWindowAfter=false
+12-22 10:35:54.510 I/DualLaunchDiag(17282): Saved summary:
+12-22 10:35:54.510 I/DualLaunchDiag(17282): Cfg [Directo/Shortcut]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=ON | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=ON | multiWinAfter=false
+12-22 10:35:54.510 I/DualLaunchDiag(17282): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 10:35:54.510 I/DualLaunchDiag(17282): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 222ms + 300ms margin
+12-22 10:35:54.510 I/DualLaunchDiag(17282): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@222ms
+12-22 10:35:54.510 I/DualLaunchDiag(17282): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@222ms | [maps] MOVE_TO_BACKGROUND(MapsActivity)@753ms | [mp3] MOVE_TO_FOREGROUND(client.activity.LauncherActivity)@766ms | [maps] MOVE_TO_FOREGROUND(MapsActivity)@1023ms
+12-22 10:35:54.510 I/DualLaunchDiag(17282): Intent split: Ningún intent candidato resuelto
+12-22 10:35:54.510 I/DualLaunchDiag(17282): Firmware intents:
+12-22 10:35:54.510 I/DualLaunchDiag(17282): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:35:54.510 I/DualLaunchDiag(17282): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:35:54.510 I/DualLaunchDiag(17282): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:35:54.510 I/DualLaunchDiag(17282): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:35:54.510 I/DualLaunchDiag(17282): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:35:54.510 I/DualLaunchDiag(17282): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:35:54.510 I/DualLaunchDiag(17282): [STATE] SPLITTING -> COOLDOWN
+12-22 10:35:54.765 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:35:55.511 I/DualLaunchDiag(17282): [STATE] COOLDOWN -> IDLE
+12-22 10:35:56.189 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:35:56.802 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:35:58.288 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:36:00.821 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:36:00.881 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:36:00.882 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:36:02.356 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:36:02.527 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:36:04.140 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:36:04.405 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:36:10.215 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:37:18.629 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:37:18.816 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:37:18.898 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:37:18.898 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:37:20.798 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:37:20.893 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:37:20.919 D/DualLaunchDiag(17282): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:37:25.453 I/DualLaunchDiag(30828): [ACCESSIBILITY] DualLaunchAccessibilityService connected
+12-22 10:37:25.454 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:37:32.379 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:37:32.466 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:37:32.481 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:37:40.217 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Slot 1, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:37:40.220 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:37:40.221 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:37:40.223 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:37:40.224 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:37:40.225 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:37:40.252 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:37:40.254 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:37:40.254 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:37:40.254 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:37:40.254 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:37:40.254 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:37:40.254 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:37:40.254 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:37:40.260 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:37:40.601 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:37:40.607 D/DualLaunchDiag(30828): pkg1 event @203ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:37:40.608 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:37:40.609 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 203ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:37:40.767 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:37:40.912 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:37:40.915 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:37:40.916 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:37:40.937 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:37:41.455 I/DualLaunchDiag(30828): [FINISH] Status=SUCCESS, totalElapsedMs=1199ms, multiWindowAfter=false
+12-22 10:37:41.466 I/DualLaunchDiag(30828): Saved summary:
+12-22 10:37:41.466 I/DualLaunchDiag(30828): Cfg [Slot 1]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=ON | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=ON | multiWinAfter=false
+12-22 10:37:41.466 I/DualLaunchDiag(30828): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 10:37:41.466 I/DualLaunchDiag(30828): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 203ms + 300ms margin
+12-22 10:37:41.466 I/DualLaunchDiag(30828): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@203ms
+12-22 10:37:41.466 I/DualLaunchDiag(30828): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@203ms | [maps] MOVE_TO_BACKGROUND(MapsActivity)@1151ms | [mp3] MOVE_TO_FOREGROUND(client.activity.LauncherActivity)@1163ms
+12-22 10:37:41.466 I/DualLaunchDiag(30828): Intent split: Ningún intent candidato resuelto
+12-22 10:37:41.466 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:37:41.466 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:37:41.466 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:37:41.466 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:37:41.466 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:37:41.466 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:37:41.466 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:37:41.466 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:37:41.670 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:37:42.468 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:37:49.823 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:37:50.797 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:38:16.047 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:38:16.280 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:38:23.303 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=android.widget.FrameLayout
+12-22 10:38:23.370 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=android.widget.FrameLayout
+12-22 10:38:26.855 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:38:27.555 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:38:27.750 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.view.AppResolveInfoDialog
+12-22 10:38:29.957 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:38:30.318 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:38:30.320 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:38:30.533 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:38:30.595 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:38:30.621 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:38:33.177 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.view.AppResolveInfoDialog
+12-22 10:38:33.177 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.view.AppResolveInfoDialog
+12-22 10:38:33.182 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.view.AppResolveInfoDialog
+12-22 10:38:35.216 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:38:35.735 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:38:41.818 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:38:41.875 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:38:42.287 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.view.AppResolveInfoDialog
+12-22 10:38:42.343 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.view.AppResolveInfoDialog
+12-22 10:38:42.366 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:38:42.388 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.view.AppResolveInfoDialog
+12-22 10:38:42.399 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.view.AppResolveInfoDialog
+12-22 10:39:03.994 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:39:04.032 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:39:04.148 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:39:04.188 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:39:04.234 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:39:04.239 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:39:04.355 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:39:11.113 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:39:18.038 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:39:18.271 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:39:18.320 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:39:32.181 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=android.widget.FrameLayout
+12-22 10:39:32.513 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.inputmethod.latin, cls=android.inputmethodservice.SoftInputWindow
+12-22 10:39:45.424 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=600, accessibility=true
+12-22 10:39:45.426 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:39:45.427 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:39:45.429 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:39:45.431 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:39:45.432 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:39:45.445 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:39:45.447 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:39:45.447 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:39:45.447 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:39:45.447 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:39:45.447 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:39:45.447 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:39:45.447 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:39:45.453 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:39:45.680 D/DualLaunchDiag(30828): pkg1 event @214ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:39:45.681 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:39:45.681 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 214ms + 600ms margin. Transitioning to SPLITTING
+12-22 10:39:45.712 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:39:45.992 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:39:46.128 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:39:46.283 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:39:46.285 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:39:46.289 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:39:46.300 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:39:46.510 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:39:46.914 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:39:47.324 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:39:47.335 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:39:47.400 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:39:47.432 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:39:48.535 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:39:48.841 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:39:48.975 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:40:00.361 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:40:00.478 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:40:01.184 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:40:01.265 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:40:01.313 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:40:01.854 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:01.938 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:02.186 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:02.187 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:02.188 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:07.264 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:07.308 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:07.502 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:10.237 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Slot 1, multiWindowBefore=false, delayMs=600, accessibility=true
+12-22 10:40:10.240 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:40:10.243 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:40:10.244 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:40:10.246 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:40:10.248 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:40:10.271 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:40:10.273 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:40:10.273 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:40:10.273 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:40:10.273 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:40:10.273 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:40:10.273 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:40:10.273 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:40:10.279 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:40:10.508 D/DualLaunchDiag(30828): pkg1 event @161ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:40:10.509 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:40:10.509 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 161ms + 600ms margin. Transitioning to SPLITTING
+12-22 10:40:10.511 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:40:10.742 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:40:10.817 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:40:10.849 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:40:10.908 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:40:11.651 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:40:21.284 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:21.422 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:21.460 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:23.433 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Slot 1, multiWindowBefore=false, delayMs=600, accessibility=true
+12-22 10:40:23.435 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:40:23.436 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:40:23.437 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:40:23.439 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:40:23.440 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:40:23.453 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:40:23.455 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:40:23.455 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:40:23.455 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:40:23.455 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:40:23.455 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:40:23.455 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:40:23.455 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:40:23.461 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:40:23.686 D/DualLaunchDiag(30828): pkg1 event @165ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:40:23.686 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:40:23.687 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 165ms + 600ms margin. Transitioning to SPLITTING
+12-22 10:40:23.690 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:40:23.922 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:40:23.994 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:40:24.125 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:40:24.189 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:40:24.925 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:40:31.502 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:31.625 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:31.693 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:40:36.202 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Dlg
+12-22 10:40:36.369 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Dlg
+12-22 10:40:36.603 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:40:36.796 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:40:36.806 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:40:50.751 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:50.783 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:50.898 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:50.912 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:50.965 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:50.983 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:51.008 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:51.025 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:51.048 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:52.810 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:40:57.120 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:40:57.337 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:40:57.360 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:41:13.701 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=600, accessibility=true
+12-22 10:41:13.703 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:41:13.704 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:41:13.706 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:41:13.707 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:41:13.708 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:41:13.721 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:41:13.723 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:41:13.723 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:41:13.723 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:41:13.723 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:41:13.723 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:41:13.723 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:41:13.723 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:41:13.729 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:41:14.031 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:41:14.076 D/DualLaunchDiag(30828): pkg1 event @255ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:41:14.077 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:41:14.077 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 255ms + 600ms margin. Transitioning to SPLITTING
+12-22 10:41:14.287 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:41:14.386 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:41:14.564 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:41:14.665 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:41:15.365 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:41:20.592 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:41:20.657 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:41:20.755 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:41:24.744 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.inputmethod.latin, cls=android.inputmethodservice.SoftInputWindow
+12-22 10:41:35.524 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=400, accessibility=true
+12-22 10:41:35.526 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:41:35.527 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:41:35.528 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:41:35.529 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:41:35.530 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:41:35.544 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:41:35.545 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:41:35.545 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:41:35.545 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:41:35.545 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:41:35.545 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:41:35.545 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:41:35.545 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:41:35.550 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:41:35.813 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:41:35.849 D/DualLaunchDiag(30828): pkg1 event @225ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:41:35.850 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:41:35.851 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 225ms + 400ms margin. Transitioning to SPLITTING
+12-22 10:41:36.050 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:41:36.060 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:41:36.337 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:41:36.412 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:41:37.139 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:41:45.686 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:41:45.773 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:41:45.804 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:41:50.523 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.inputmethod.latin, cls=android.inputmethodservice.SoftInputWindow
+12-22 10:42:00.847 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:42:00.849 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:42:00.850 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:42:00.852 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:42:00.854 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:42:00.856 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:42:00.870 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:42:00.872 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:42:00.872 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:42:00.872 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:42:00.872 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:42:00.872 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:42:00.872 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:42:00.872 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:42:00.878 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:42:01.223 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:42:01.259 D/DualLaunchDiag(30828): pkg1 event @309ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:42:01.261 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:42:01.262 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 309ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:42:01.419 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:42:01.436 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:01.565 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:42:01.567 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:42:01.567 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:42:01.574 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:42:01.769 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:02.055 I/DualLaunchDiag(30828): [FINISH] Status=SUCCESS, totalElapsedMs=1177ms, multiWindowAfter=false
+12-22 10:42:02.058 I/DualLaunchDiag(30828): Saved summary:
+12-22 10:42:02.058 I/DualLaunchDiag(30828): Cfg [Directo/Shortcut]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=ON | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=ON | multiWinAfter=false
+12-22 10:42:02.058 I/DualLaunchDiag(30828): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 10:42:02.058 I/DualLaunchDiag(30828): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 309ms + 300ms margin
+12-22 10:42:02.058 I/DualLaunchDiag(30828): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@309ms
+12-22 10:42:02.058 I/DualLaunchDiag(30828): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@309ms | [maps] MOVE_TO_BACKGROUND(MapsActivity)@877ms | [mp3] MOVE_TO_FOREGROUND(client.activity.LauncherActivity)@887ms | [maps] MOVE_TO_FOREGROUND(MapsActivity)@891ms | [mp3] MOVE_TO_BACKGROUND(client.activity.LauncherActivity)@1141ms
+12-22 10:42:02.058 I/DualLaunchDiag(30828): Intent split: Ningún intent candidato resuelto
+12-22 10:42:02.058 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:42:02.058 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:42:02.058 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:42:02.058 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:42:02.058 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:42:02.058 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:42:02.058 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:42:02.058 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:42:02.929 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:42:03.059 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:42:03.468 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:42:03.718 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:42:03.734 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:42:03.745 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:42:13.275 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:13.592 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:14.863 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:42:14.985 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:42:14.988 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:42:19.553 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.inputmethod.latin, cls=android.inputmethodservice.SoftInputWindow
+12-22 10:42:29.495 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=200, accessibility=true
+12-22 10:42:29.505 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:42:29.507 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:42:29.509 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:42:29.510 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:42:29.513 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:42:29.528 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:42:29.530 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:42:29.530 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:42:29.530 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:42:29.530 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:42:29.530 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:42:29.530 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:42:29.530 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:42:29.536 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:42:29.822 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:42:29.858 D/DualLaunchDiag(30828): pkg1 event @251ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:42:29.858 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:42:29.859 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 251ms + 200ms margin. Transitioning to SPLITTING
+12-22 10:42:29.968 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:42:30.061 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:42:30.064 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:42:30.064 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:42:30.086 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:42:30.150 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:30.320 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:30.554 I/DualLaunchDiag(30828): [FINISH] Status=SUCCESS, totalElapsedMs=1022ms, multiWindowAfter=false
+12-22 10:42:30.556 I/DualLaunchDiag(30828): Saved summary:
+12-22 10:42:30.556 I/DualLaunchDiag(30828): Cfg [Directo/Shortcut]: mode=USAGE_FG+200ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=ON | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=ON | multiWinAfter=false
+12-22 10:42:30.556 I/DualLaunchDiag(30828): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 10:42:30.556 I/DualLaunchDiag(30828): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 251ms + 200ms margin
+12-22 10:42:30.556 I/DualLaunchDiag(30828): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@251ms
+12-22 10:42:30.556 I/DualLaunchDiag(30828): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@251ms | [maps] MOVE_TO_BACKGROUND(MapsActivity)@792ms | [mp3] MOVE_TO_FOREGROUND(client.activity.LauncherActivity)@819ms
+12-22 10:42:30.556 I/DualLaunchDiag(30828): Intent split: Ningún intent candidato resuelto
+12-22 10:42:30.556 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:42:30.556 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:42:30.556 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:42:30.556 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:42:30.556 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:42:30.556 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:42:30.556 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:42:30.557 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:42:31.084 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:42:31.742 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:42:31.760 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:42:40.616 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:40.869 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:42.593 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:42:42.702 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:42:42.705 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:42:49.148 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.inputmethod.latin, cls=android.inputmethodservice.SoftInputWindow
+12-22 10:42:57.337 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:42:57.340 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:42:57.342 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:42:57.344 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:42:57.348 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:42:57.349 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:42:57.364 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:42:57.366 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:42:57.366 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:42:57.366 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:42:57.366 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:42:57.366 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:42:57.366 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:42:57.366 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:42:57.373 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:42:57.650 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:42:57.684 D/DualLaunchDiag(30828): pkg1 event @250ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:42:57.684 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:42:57.685 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 250ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:42:57.841 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:42:57.882 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:57.986 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:42:57.988 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:42:57.988 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:42:58.000 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:42:58.087 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:42:58.336 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:58.698 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:42:58.887 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:42:59.186 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:42:59.579 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:42:59.688 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:42:59.782 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:42:59.828 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:43:42.229 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:43:42.540 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:43:43.208 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:43:43.288 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:43:43.295 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:43:43.617 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:43:43.702 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:43:43.798 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:43:43.875 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:43:45.301 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:43:48.448 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:43:48.494 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:43:48.598 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:43:52.729 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Slot 1, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:43:52.733 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:43:52.736 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:43:52.738 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:43:52.740 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:43:52.741 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:43:52.761 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:43:52.763 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:43:52.763 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:43:52.763 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:43:52.763 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:43:52.763 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:43:52.763 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:43:52.763 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:43:52.771 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:43:53.035 D/DualLaunchDiag(30828): pkg1 event @186ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:43:53.036 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:43:53.037 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 186ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:43:53.041 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:43:53.202 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:43:53.339 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:43:53.342 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:43:53.343 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:43:53.350 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:43:53.422 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:43:53.547 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:43:53.848 I/DualLaunchDiag(30828): [FINISH] Status=SUCCESS, totalElapsedMs=1082ms, multiWindowAfter=false
+12-22 10:43:53.862 I/DualLaunchDiag(30828): Saved summary:
+12-22 10:43:53.862 I/DualLaunchDiag(30828): Cfg [Slot 1]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=ON | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=ON | multiWinAfter=false
+12-22 10:43:53.862 I/DualLaunchDiag(30828): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 10:43:53.862 I/DualLaunchDiag(30828): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 186ms + 300ms margin
+12-22 10:43:53.862 I/DualLaunchDiag(30828): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@186ms
+12-22 10:43:53.862 I/DualLaunchDiag(30828): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@186ms | [maps] MOVE_TO_BACKGROUND(MapsActivity)@787ms | [mp3] MOVE_TO_FOREGROUND(client.activity.LauncherActivity)@822ms | [mp3] MOVE_TO_BACKGROUND(client.activity.LauncherActivity)@1043ms
+12-22 10:43:53.862 I/DualLaunchDiag(30828): Intent split: Ningún intent candidato resuelto
+12-22 10:43:53.862 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:43:53.862 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:43:53.862 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:43:53.862 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:43:53.862 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:43:53.862 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:43:53.862 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:43:53.863 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:43:54.501 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:43:54.884 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:43:54.915 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:44:02.898 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:03.183 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:03.625 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:44:03.800 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:44:03.821 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:44:05.288 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Slot 1, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:44:05.293 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:44:05.296 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:44:05.298 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:44:05.300 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:44:05.302 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:44:05.327 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:44:05.329 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:44:05.329 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:44:05.329 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:44:05.329 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:44:05.329 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:44:05.329 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:44:05.329 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:44:05.335 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:44:05.577 D/DualLaunchDiag(30828): pkg1 event @173ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:44:05.578 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:44:05.578 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 173ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:44:05.580 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:44:05.742 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:44:05.805 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:05.881 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:44:05.883 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:44:05.883 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:44:05.892 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:44:06.093 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:06.121 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:06.385 I/DualLaunchDiag(30828): [FINISH] Status=SUCCESS, totalElapsedMs=1054ms, multiWindowAfter=false
+12-22 10:44:06.391 I/DualLaunchDiag(30828): Saved summary:
+12-22 10:44:06.391 I/DualLaunchDiag(30828): Cfg [Slot 1]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=ON | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=ON | multiWinAfter=false
+12-22 10:44:06.391 I/DualLaunchDiag(30828): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 10:44:06.391 I/DualLaunchDiag(30828): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 173ms + 300ms margin
+12-22 10:44:06.391 I/DualLaunchDiag(30828): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@173ms
+12-22 10:44:06.391 I/DualLaunchDiag(30828): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@173ms | [maps] MOVE_TO_BACKGROUND(MapsActivity)@797ms | [mp3] MOVE_TO_FOREGROUND(client.activity.LauncherActivity)@809ms | [maps] MOVE_TO_FOREGROUND(MapsActivity)@834ms
+12-22 10:44:06.391 I/DualLaunchDiag(30828): Intent split: Ningún intent candidato resuelto
+12-22 10:44:06.391 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:44:06.391 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:44:06.391 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:44:06.391 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:44:06.391 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:44:06.391 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:44:06.391 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:44:06.392 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:44:06.456 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:06.485 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:06.890 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:44:07.235 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:44:07.479 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:44:07.482 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:44:07.490 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:44:07.493 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:44:47.886 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:48.085 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:48.672 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:44:48.782 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:44:48.880 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:44:53.371 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Slot 1, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:44:53.374 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:44:53.377 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:44:53.379 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:44:53.381 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:44:53.382 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:44:53.397 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:44:53.399 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:44:53.399 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:44:53.399 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:44:53.399 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:44:53.399 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:44:53.399 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:44:53.399 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:44:53.406 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:44:53.599 D/DualLaunchDiag(30828): pkg1 event @145ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:44:53.599 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:44:53.600 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 145ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:44:53.606 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:44:53.759 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:44:53.837 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:53.902 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:44:53.905 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:44:53.905 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:44:53.922 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:44:54.017 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:44:54.139 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:44:54.820 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:44:55.108 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:44:55.669 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:44:55.706 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:44:55.726 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:44:55.786 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:49:46.479 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:49:46.614 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:49:47.588 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:49:47.688 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:49:47.736 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:49:52.406 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.Project100Pi.themusicplayer, source=Slot 2, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:49:52.408 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:49:52.410 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:49:52.412 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:49:52.413 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:49:52.414 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:49:52.428 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:49:52.430 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:49:52.430 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:49:52.430 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:49:52.430 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:49:52.430 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:49:52.430 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:49:52.430 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:49:52.437 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:49:52.632 D/DualLaunchDiag(30828): pkg1 event @136ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:49:52.633 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:49:52.635 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 136ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:49:52.641 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:49:52.803 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:49:52.905 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:49:52.938 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.Project100Pi.themusicplayer with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:49:52.942 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:49:52.942 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:49:52.951 D/DualLaunchDiag(30828): Launching pkg=com.Project100Pi.themusicplayer isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:49:53.245 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:49:53.316 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:49:53.551 I/DualLaunchDiag(30828): [FINISH] Status=SUCCESS, totalElapsedMs=1119ms, multiWindowAfter=false
+12-22 10:49:53.555 I/DualLaunchDiag(30828): Saved summary:
+12-22 10:49:53.555 I/DualLaunchDiag(30828): Cfg [Slot 2]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=ON | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=ON | multiWinAfter=false
+12-22 10:49:53.555 I/DualLaunchDiag(30828): Apps: com.google.android.apps.maps (true) -> com.Project100Pi.themusicplayer (true)
+12-22 10:49:53.555 I/DualLaunchDiag(30828): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 136ms + 300ms margin
+12-22 10:49:53.555 I/DualLaunchDiag(30828): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@136ms
+12-22 10:49:53.555 I/DualLaunchDiag(30828): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@136ms | [maps] MOVE_TO_BACKGROUND(MapsActivity)@881ms | [maps] MOVE_TO_FOREGROUND(MapsActivity)@892ms | [themusicplayer] MOVE_TO_FOREGROUND(SplashActivity)@957ms
+12-22 10:49:53.555 I/DualLaunchDiag(30828): Intent split: Ningún intent candidato resuelto
+12-22 10:49:53.555 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:49:53.555 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:49:53.555 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:49:53.555 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:49:53.555 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:49:53.555 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:49:53.555 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:49:53.559 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:49:54.519 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.Project100Pi.themusicplayer, cls=com.project100Pi.themusicplayer.ui.activity.SplashActivity
+12-22 10:49:54.560 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:49:54.954 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.Project100Pi.themusicplayer, cls=com.project100Pi.themusicplayer.ui.activity.SplashActivity
+12-22 10:49:55.442 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.Project100Pi.themusicplayer, cls=com.project100Pi.themusicplayer.ui.activity.SplashActivity
+12-22 10:49:55.444 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:49:55.560 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:49:55.602 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:49:57.193 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.Project100Pi.themusicplayer, cls=com.project100Pi.themusicplayer.ui.activity.MainActivity
+12-22 10:49:58.157 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.Project100Pi.themusicplayer, cls=com.project100Pi.themusicplayer.ui.activity.MainActivity
+12-22 10:50:04.463 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:50:04.501 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:50:04.718 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:50:05.431 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:50:05.671 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:50:05.672 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:50:05.708 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 10:50:14.214 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:14.305 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:14.415 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:14.416 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:14.505 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:14.506 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:14.522 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:14.542 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:23.184 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:50:27.944 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:50:28.100 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:50:28.120 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:50:37.888 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:50:37.890 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:50:37.892 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:50:37.893 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:50:37.895 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:50:37.896 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:50:37.913 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:50:37.915 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:50:37.915 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:50:37.915 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:50:37.915 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:50:37.915 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:50:37.915 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:50:37.915 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:50:37.922 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:50:38.226 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:50:38.263 D/DualLaunchDiag(30828): pkg1 event @267ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:50:38.264 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:50:38.264 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 267ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:50:38.421 D/DualLaunchDiag(30828): No resolvable split activity found among standard candidates
+12-22 10:50:38.449 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:50:38.652 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:50:38.763 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:50:39.452 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:50:45.304 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:50:45.411 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:50:45.457 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:51:01.850 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:51:01.852 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:51:01.853 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:51:01.855 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:51:01.856 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:51:01.858 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:51:01.870 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:51:01.872 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:51:01.872 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:51:01.872 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:51:01.872 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:51:01.872 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:51:01.872 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:51:01.872 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:51:01.877 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:51:02.149 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:51:02.183 D/DualLaunchDiag(30828): pkg1 event @240ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:51:02.184 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:51:02.185 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 240ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:51:02.397 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:02.487 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:51:02.489 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:51:02.489 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:51:02.500 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:51:02.582 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:51:02.810 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:03.126 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:03.383 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:51:04.668 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:51:05.302 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:51:05.337 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:51:05.362 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:51:05.565 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:51:13.540 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:13.670 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:14.433 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:51:14.490 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:51:14.600 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:51:23.623 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Directo/Shortcut, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:51:23.624 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:51:23.626 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:51:23.627 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:51:23.628 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:51:23.630 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:51:23.644 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:51:23.646 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:51:23.646 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:51:23.646 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:51:23.646 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:51:23.646 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:51:23.646 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:51:23.646 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:51:23.652 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:51:23.908 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:51:23.960 D/DualLaunchDiag(30828): pkg1 event @220ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:51:23.960 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:51:23.960 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 220ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:51:24.148 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:24.330 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:51:24.333 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:51:24.333 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:51:24.341 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:51:24.405 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:51:24.548 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:25.206 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:51:25.560 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:51:25.785 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:51:25.922 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:51:25.947 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:51:26.050 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:51:26.112 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:51:31.132 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:31.416 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:51:32.832 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:51:32.944 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:51:32.996 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.MainActivity
+12-22 10:51:52.183 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:51:52.338 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:51:52.338 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:51:53.932 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:52:09.419 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:52:14.078 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Slot 1, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 10:52:14.080 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:52:14.082 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 10:52:14.083 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 10:52:14.085 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 10:52:14.087 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 10:52:14.101 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 10:52:14.103 I/DualLaunchDiag(30828): Firmware intents:
+12-22 10:52:14.103 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 10:52:14.103 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 10:52:14.103 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 10:52:14.103 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 10:52:14.103 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 10:52:14.103 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 10:52:14.109 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 10:52:14.309 D/DualLaunchDiag(30828): pkg1 event @141ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 10:52:14.309 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 10:52:14.310 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 141ms + 300ms margin. Transitioning to SPLITTING
+12-22 10:52:14.312 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 10:52:14.506 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:52:14.612 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 10:52:14.614 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 10:52:14.614 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 10:52:14.624 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 10:52:14.694 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 10:52:14.765 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:52:15.495 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 10:52:15.676 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:52:16.181 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:52:16.185 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:52:16.227 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 10:52:16.265 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 10:57:24.801 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:57:24.884 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 10:57:25.508 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:57:25.591 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:57:25.640 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:57:25.713 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:58:39.545 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:58:39.652 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:58:39.677 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 10:59:40.900 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:59:41.005 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:59:41.066 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:59:41.067 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 10:59:41.224 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:06:33.892 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 11:06:33.977 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 11:06:34.013 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.quicksplitscreen, cls=com.android.quicksplitscreen.QuickStepRecentsActivity
+12-22 11:06:58.707 I/DualLaunchDiag(30828): [ACCESSIBILITY] DualLaunchAccessibilityService destroyed
+12-22 11:07:00.113 I/DualLaunchDiag(30828): [ACCESSIBILITY] DualLaunchAccessibilityService connected
+12-22 11:08:22.640 I/DualLaunchDiag(30828): [ACCESSIBILITY] DualLaunchAccessibilityService destroyed
+12-22 11:08:23.804 I/DualLaunchDiag(30828): [ACCESSIBILITY] DualLaunchAccessibilityService connected
+12-22 11:11:41.229 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:11:41.265 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:11:41.335 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:11:41.367 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:11:41.419 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:11:41.424 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:11:41.453 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:11:50.893 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 11:11:50.936 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 11:11:51.202 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.stradaos.launcher, cls=com.stradaos.launcher.Main
+12-22 11:11:53.287 I/DualLaunchDiag(30828): [START] pkg1=com.google.android.apps.maps, pkg2=com.amazon.mp3, source=Slot 1, multiWindowBefore=false, delayMs=300, accessibility=true
+12-22 11:11:53.289 D/DualLaunchDiag(30828): Action [android.intent.action.SPLIT_SCREEN] -> 0 matches
+12-22 11:11:53.290 D/DualLaunchDiag(30828): Action [android.intent.action.WINDOW_SPLIT] -> 0 matches
+12-22 11:11:53.291 D/DualLaunchDiag(30828): Action [android.intent.action.TOGGLE_SPLIT_SCREEN] -> 0 matches
+12-22 11:11:53.293 D/DualLaunchDiag(30828): Action [android.settings.SPLIT_SCREEN_SETTINGS] -> 0 matches
+12-22 11:11:53.294 D/DualLaunchDiag(30828): Action [com.android.systemui.action.SPLIT_SCREEN] -> 0 matches
+12-22 11:11:53.307 I/DualLaunchDiag(30828): Action [android.intent.action.MAIN] -> android.car.app.home.audi/android.car.app.home.audi.UI1_MainActivity, com.ID801.launcher2/com.ID801.launcher22.Launcher, com.ID802.launcher2/com.ID802.launcher22.Launcher, com.ID803.launcher2/com.ID803.launcher22.Launcher, com.audi1.launcher/com.audi1.launcher2.Launcher, com.benz2.launcher/com.benz2.launcher2.Launcher, com.benznew.launcher/com.benznew.launcher2.Launcher, com.bmw03.launcher2/com.bmw03.launcher22.Launcher, com.bmw1.launcher2/com.bmw1.launcher22.Launcher, com.bmw2.launcher2/com.bmw2.launcher22.Launcher, com.bmw4.launcher2/com.bmw4.launcher22.Launcher, com.stradaos.launcher/com.stradaos.launcher.Main, com.android.settings/com.android.settings.FallbackHome
+12-22 11:11:53.309 I/DualLaunchDiag(30828): Firmware intents:
+12-22 11:11:53.309 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 11:11:53.309 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 11:11:53.309 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 11:11:53.309 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 11:11:53.309 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 11:11:53.309 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 11:11:53.315 D/DualLaunchDiag(30828): Launching pkg=com.google.android.apps.maps isSecond=false flags=268435456 adj=false mult=false bounds=true vert=false
+12-22 11:11:53.621 D/DualLaunchDiag(30828): pkg1 event @191ms: MOVE_TO_FOREGROUND (MapsActivity)
+12-22 11:11:53.621 I/DualLaunchDiag(30828): [STATE] LAUNCHING_APP1 -> SPLITTING
+12-22 11:11:53.621 I/DualLaunchDiag(30828): [WAIT_COMPLETE] MOVE_TO_FOREGROUND [MapsActivity] en 191ms + 300ms margin. Transitioning to SPLITTING
+12-22 11:11:53.627 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.example.myduallaunch, cls=com.example.duallaunch.SplitLaunchActivity
+12-22 11:11:53.867 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 11:11:53.927 I/DualLaunchDiag(30828): [SPLIT] Launching pkg2=com.amazon.mp3 with FLAG_ACTIVITY_LAUNCH_ADJACENT. multiWindowMid=false
+12-22 11:11:53.945 I/DualLaunchDiag(30828): [ACCESSIBILITY] performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) result=false
+12-22 11:11:53.951 I/DualLaunchDiag(30828): [ACCESSIBILITY] Triggered performGlobalAction(TOGGLE_SPLIT_SCREEN), result=false
+12-22 11:11:53.960 D/DualLaunchDiag(30828): Launching pkg=com.amazon.mp3 isSecond=true flags=268439552 adj=true mult=false bounds=true vert=false
+12-22 11:11:54.239 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.google.android.apps.maps, cls=com.google.android.maps.MapsActivity
+12-22 11:11:54.453 I/DualLaunchDiag(30828): [FINISH] Status=SUCCESS, totalElapsedMs=1142ms, multiWindowAfter=false
+12-22 11:11:54.456 I/DualLaunchDiag(30828): Saved summary:
+12-22 11:11:54.456 I/DualLaunchDiag(30828): Cfg [Slot 1]: mode=USAGE_FG+300ms | multiWinBefore=false | ACCESSIBILITY=ON | ADJ=ON | WIN_MODE=OFF | MULT=OFF | BOUNDS=ON | VERT=OFF | NEWTASK=ON | SPLIT_INTENT=OFF | multiWinAfter=false
+12-22 11:11:54.456 I/DualLaunchDiag(30828): Apps: com.google.android.apps.maps (true) -> com.amazon.mp3 (true)
+12-22 11:11:54.456 I/DualLaunchDiag(30828): Disparo: MOVE_TO_FOREGROUND [MapsActivity] en 191ms + 300ms margin
+12-22 11:11:54.456 I/DualLaunchDiag(30828): Eventos pkg1: [maps] MOVE_TO_FOREGROUND(MapsActivity)@191ms
+12-22 11:11:54.456 I/DualLaunchDiag(30828): Eventos pkg1+pkg2: [maps] MOVE_TO_FOREGROUND(MapsActivity)@191ms | [maps] MOVE_TO_BACKGROUND(MapsActivity)@941ms | [mp3] MOVE_TO_FOREGROUND(client.activity.LauncherActivity)@961ms | [maps] MOVE_TO_FOREGROUND(MapsActivity)@977ms
+12-22 11:11:54.456 I/DualLaunchDiag(30828): Intent split: No solicitado
+12-22 11:11:54.456 I/DualLaunchDiag(30828): Firmware intents:
+12-22 11:11:54.456 I/DualLaunchDiag(30828): • android.intent.action.SPLIT_SCREEN: 0
+12-22 11:11:54.456 I/DualLaunchDiag(30828): • android.intent.action.WINDOW_SPLIT: 0
+12-22 11:11:54.456 I/DualLaunchDiag(30828): • android.intent.action.TOGGLE_SPLIT_SCREEN: 0
+12-22 11:11:54.456 I/DualLaunchDiag(30828): • android.settings.SPLIT_SCREEN_SETTINGS: 0
+12-22 11:11:54.456 I/DualLaunchDiag(30828): • com.android.systemui.action.SPLIT_SCREEN: 0
+12-22 11:11:54.456 I/DualLaunchDiag(30828): • HOME pkgs: android.car.app.home.audi, com.ID801.launcher2, com.ID802.launcher2, com.ID803.launcher2, com.audi1.launcher, com.benz2.launcher, com.benznew.launcher, com.bmw03.launcher2, com.bmw1.launcher2, com.bmw2.launcher2, com.bmw4.launcher2, com.stradaos.launcher, com.android.settings
+12-22 11:11:54.456 I/DualLaunchDiag(30828): [STATE] SPLITTING -> COOLDOWN
+12-22 11:11:55.458 I/DualLaunchDiag(30828): [STATE] COOLDOWN -> IDLE
+12-22 11:11:55.473 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 11:11:56.249 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 11:11:56.279 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 11:11:56.280 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.android.systemui, cls=android.widget.FrameLayout
+12-22 11:11:56.470 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.amazon.mp3, cls=com.amazon.mp3.activity.MusicHomeActivity
+12-22 11:13:05.814 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:13:05.842 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:13:06.020 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:13:06.133 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:13:06.148 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:13:06.149 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:13:06.156 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:13:06.172 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
+12-22 11:13:06.188 D/DualLaunchDiag(30828): [ACCESSIBILITY_EVENT] TYPE_WINDOW_STATE_CHANGED: pkg=com.bmw4.launcher2, cls=com.bmw4.launcher22.Launcher
