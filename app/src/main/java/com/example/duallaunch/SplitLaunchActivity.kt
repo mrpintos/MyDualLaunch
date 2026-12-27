@@ -78,7 +78,7 @@ class SplitLaunchActivity : Activity() {
         private const val TAG = "DualLaunchDiag"
         private const val POLL_INTERVAL_MS = 50L
         private const val USAGE_TIMEOUT_MS = 4500L
-        private const val DEFAULT_APP1_MARGIN_MS = 300L
+        private const val DEFAULT_APP1_MARGIN_MS = 600L
         private const val MAX_ACC_SPLIT_WAIT_MS = 3000L
     }
 
@@ -160,10 +160,10 @@ class SplitLaunchActivity : Activity() {
         val useNewTask = prefs.getBoolean("use_new_task", true)
         val runDiag = prefs.getBoolean("run_diag", true)
         val trySplitAction = prefs.getBoolean("try_split_action", false)
-        val useWindowingMode = prefs.getBoolean("use_windowing_mode", false)
+        val useWindowingMode = false // Clean mode for ZQ9109
         val useConfigChange = prefs.getBoolean("use_config_change", false)
         val useUsageStats = prefs.getBoolean("use_usage_stats", true)
-        val delayMs = prefs.getLong("delay_ms", DEFAULT_APP1_MARGIN_MS).coerceIn(0L, 2000L)
+        val delayMs = prefs.getLong("delay_ms", DEFAULT_APP1_MARGIN_MS).coerceIn(0L, 5000L)
 
         val multiWindowBefore = isInMultiWindowMode
 
@@ -199,7 +199,7 @@ class SplitLaunchActivity : Activity() {
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
                 useNewTask = useNewTask,
-                useWindowingMode = useWindowingMode
+                useWindowingMode = false
             )
         } else {
             false
@@ -242,7 +242,7 @@ class SplitLaunchActivity : Activity() {
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
                 useNewTask = useNewTask,
-                useWindowingMode = useWindowingMode,
+                useWindowingMode = false,
                 useConfigChange = useConfigChange,
                 trySplitAction = trySplitAction,
                 canUseAccessibility = canUseAccessibility,
@@ -266,7 +266,7 @@ class SplitLaunchActivity : Activity() {
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
                 useNewTask = useNewTask,
-                useWindowingMode = useWindowingMode,
+                useWindowingMode = false,
                 trySplitAction = trySplitAction,
                 canUseAccessibility = canUseAccessibility,
                 diagResult = diagResult
@@ -373,7 +373,7 @@ class SplitLaunchActivity : Activity() {
                         useBounds = useBounds,
                         verticalSplit = verticalSplit,
                         useNewTask = useNewTask,
-                        useWindowingMode = useWindowingMode,
+                        useWindowingMode = false,
                         trySplitAction = trySplitAction,
                         canUseAccessibility = canUseAccessibility,
                         diagResult = diagResult
@@ -548,7 +548,7 @@ class SplitLaunchActivity : Activity() {
                                 useBounds = useBounds,
                                 verticalSplit = verticalSplit,
                                 useNewTask = useNewTask,
-                                useWindowingMode = useWindowingMode
+                                useWindowingMode = false
                             )
 
                             val canObservePost = hasUsageStatsPermission()
@@ -642,7 +642,7 @@ class SplitLaunchActivity : Activity() {
                 useBounds = useBounds,
                 verticalSplit = verticalSplit,
                 useNewTask = useNewTask,
-                useWindowingMode = useWindowingMode
+                useWindowingMode = false
             )
 
             val canObservePost = hasUsageStatsPermission()
@@ -797,17 +797,7 @@ class SplitLaunchActivity : Activity() {
         }
 
         val options = ActivityOptions.makeBasic()
-        if (useWindowingMode) {
-            try {
-                val method = ActivityOptions::class.java.getMethod("setLaunchWindowingMode", Int::class.javaPrimitiveType)
-                // 3 = WINDOWING_MODE_SPLIT_SCREEN_PRIMARY, 4 = WINDOWING_MODE_SPLIT_SCREEN_SECONDARY
-                val mode = if (!isSecond) 3 else 4
-                method.invoke(options, mode)
-                Log.d(TAG, "Applied setLaunchWindowingMode($mode) via reflection")
-            } catch (e: Exception) {
-                Log.w(TAG, "setLaunchWindowingMode failed: ${e.message}")
-            }
-        }
+        // useWindowingMode forced false to prevent reflection IllegalArgumentException corruption
         if (useBounds && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             val metrics = resources.displayMetrics
             val w = metrics.widthPixels
