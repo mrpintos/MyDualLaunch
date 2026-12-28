@@ -2,12 +2,9 @@ package com.example.duallaunch
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
-import android.app.ActivityOptions
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import android.graphics.Path
-import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -170,7 +167,7 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         if (session.state != AccSessionState.WAITING_RECENTS) return
 
         Log.i(TAG, "[STEP_3A] Searching for $IV_ICON_ID in $QUICKSTEP_PKG...")
-        val rootNode = rootInActiveWindow
+        val rootNode = findQuickStepRootNode()
         var clicked = false
 
         if (rootNode != null) {
@@ -218,7 +215,7 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         if (session.state != AccSessionState.WAITING_SPLIT_MENU) return
 
         Log.i(TAG, "[STEP_3B] Searching for split menu node $LY_SPLIT_SCREEN_ID in $QUICKSTEP_PKG...")
-        val rootNode = rootInActiveWindow
+        val rootNode = findQuickStepRootNode()
         var clicked = false
 
         if (rootNode != null) {
@@ -277,109 +274,37 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         val runnable = Runnable {
             val currentSession = activeSession ?: lastSessionData ?: session
             val rightPkg = currentSession.rightTargetPkg.ifBlank { currentSession.expectedPkg2 }
-            val leftPkg = currentSession.leftPinnedPkg.ifBlank { currentSession.expectedPkg1 }
 
-            Log.i(
-                TAG,
-                "[FINAL_START_SENT] sessionId=${currentSession.sessionId}, leftPinnedPkg=$leftPkg, rightTargetPkg=$rightPkg, source=AccessibilityDeferred. Executing startActivity with FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_LAUNCH_ADJACENT"
-            )
-
-            val launchIntent = packageManager.getLaunchIntentForPackage(rightPkg)
-            if (launchIntent != null) {
-                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
-                val options = ActivityOptions.makeBasic()
-                val metrics = resources.displayMetrics
-                val w = metrics.widthPixels
-                val h = metrics.heightPixels
-                options.setLaunchBounds(Rect(w / 2, 0, w, h))
-
-                try {
-                    startActivity(launchIntent, options.toBundle())
-                    Log.i(TAG, "[ACC_DEFERRED_LAUNCH] Successfully started $rightPkg with bounds [${w / 2}, 0, $w, $h]")
-                } catch (e: Exception) {
-                    Log.e(TAG, "[ACC_DEFERRED_ERROR] Failed starting $rightPkg: ${e.message}")
-                }
-            }
-
-            handler.postDelayed({
-                checkAndClickDialogRecyclerViewItem(rightPkg)
-            }, 1200L)
+            Log.i(TAG, "[ACC_DRAWER_TAP] WindowManagerShell transition complete. Executing drawer tap at center (1440, 360) for $rightPkg...")
+            dispatchTap(1440f, 360f)
         }
 
         deferredLaunchRunnable = runnable
-        handler.postDelayed(runnable, 500L)
+        handler.postDelayed(runnable, 1000L)
     }
 
-    private fun checkAndClickDialogRecyclerViewItem(targetPkg: String) {
-        val rootNode = rootInActiveWindow
-        if (rootNode == null) {
-            Log.d(TAG, "[ACC_DIALOG_CHECK] rootInActiveWindow is null. Drawer resolved cleanly.")
-            return
+    private fun findQuickStepRootNode(): AccessibilityNodeInfo? {
+        val root = rootInActiveWindow
+        if (root != null && root.packageName?.toString() == QUICKSTEP_PKG) {
+            return root
         }
 
-        val currentPkg = rootNode.packageName?.toString() ?: ""
-        if (currentPkg != QUICKSTEP_PKG) {
-            Log.d(TAG, "[ACC_DIALOG_CHECK] Active window package is $currentPkg (not $QUICKSTEP_PKG). Drawer resolved cleanly.")
-            @Suppress("DEPRECATION")
-            rootNode.recycle()
-            return
-        }
-
-        Log.w(TAG, "[ACC_DIALOG_CHECK] $QUICKSTEP_PKG (AppResolveInfoDialog) is STILL visible after 1200ms! Searching RecyclerView for targetPkg=$targetPkg...")
-
-        var clicked = false
-        val targetShort = targetPkg.substringAfterLast('.').lowercase()
-
-        val appLabel = try {
-            packageManager.getApplicationLabel(packageManager.getApplicationInfo(targetPkg, 0)).toString().lowercase()
-        } catch (e: Exception) {
-            targetShort
-        }
-
-        Log.i(TAG, "[ACC_DIALOG_CHECK] Search terms for $targetPkg: short='$targetShort', label='$appLabel'")
-
-        val queue = java.util.ArrayDeque<AccessibilityNodeInfo>()
-        queue.add(rootNode)
-
-        while (!queue.isEmpty()) {
-            val node = queue.poll() ?: continue
-            val textStr = node.text?.toString()?.lowercase() ?: ""
-            val descStr = node.contentDescription?.toString()?.lowercase() ?: ""
-            val viewId = node.viewIdResourceName?.lowercase() ?: ""
-
-            val textMatches = textStr.contains(targetShort) || textStr.contains(appLabel)
-            val descMatches = descStr.contains(targetShort) || descStr.contains(appLabel)
-
-            if (node.isClickable && (textMatches || descMatches)) {
-                clicked = node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                Log.i(TAG, "[ACC_DIALOG_ITEM_CLICK] Clicked matching node (id=$viewId, text='$textStr', desc='$descStr') for $targetPkg, result=$clicked")
-                if (clicked) break
-            }
-
-            if (!node.isClickable && (textMatches || descMatches)) {
-                var parent = node.parent
-                while (parent != null) {
-                    if (parent.isClickable) {
-                        clicked = parent.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                        Log.i(TAG, "[ACC_DIALOG_ITEM_CLICK] Clicked matching parent container for $targetPkg, result=$clicked")
-                        if (clicked) break
+        try {
+            val allWindows = windows
+            if (!allWindows.isNullOrEmpty()) {
+                for (w in allWindows) {
+                    val wRoot = w.root ?: continue
+                    val pkg = wRoot.packageName?.toString() ?: ""
+                    if (pkg == QUICKSTEP_PKG) {
+                        return wRoot
                     }
-                    parent = parent.parent
                 }
-                if (clicked) break
             }
-
-            for (i in 0 until node.childCount) {
-                node.getChild(i)?.let { queue.add(it) }
-            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Error querying windows: ${e.message}")
         }
 
-        if (!clicked) {
-            Log.w(TAG, "[ACC_DIALOG_ITEM_CLICK] Could not locate or click item for $targetPkg in AppResolveInfoDialog")
-        }
-
-        @Suppress("DEPRECATION")
-        rootNode.recycle()
+        return root
     }
 
     private fun dispatchTap(x: Float, y: Float) {

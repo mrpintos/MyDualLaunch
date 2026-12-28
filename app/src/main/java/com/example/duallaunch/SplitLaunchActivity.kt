@@ -507,9 +507,10 @@ class SplitLaunchActivity : Activity() {
                     Log.e(TAG, "[QUICKSTEP_ERROR] Could not start QuickStepRecentsActivity: ${e.message}")
                 }
 
-                // Step 3 & 4: Dynamic Event/State Polling instead of fixed delay (max limit 3000 ms)
-                val pollIntervalMs = 50L
-                val maxWaitMs = MAX_ACC_SPLIT_WAIT_MS
+                // Step 3 & 4: DualLaunchAccessibilityService manages Step 3A, Step 3B, and drawer selection.
+                // We simply wait for Accessibility session completion and then finish cleanly.
+                val pollIntervalMs = 100L
+                val maxWaitMs = MAX_ACC_SPLIT_WAIT_MS + 2000L
                 val startPollMs = SystemClock.elapsedRealtime()
 
                 val pollStep3BRunnable = object : Runnable {
@@ -529,27 +530,6 @@ class SplitLaunchActivity : Activity() {
                             } else {
                                 "TIMEOUT (${elapsed}ms >= ${maxWaitMs}ms)"
                             }
-
-                            Log.i(
-                                TAG,
-                                "[WAIT_EVENT] Reason=$waitReason, sessionId=${session?.sessionId}, leftPinnedPkg=$leftPkg, rightTargetPkg=$rightPkg, clickMethod=$clickMethod"
-                            )
-
-                            Log.i(
-                                TAG,
-                                "[FINAL_START_SENT] Reason=$waitReason, leftPinnedPkg=$leftPkg, rightTargetPkg=$rightPkg. Executing startActivity with FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_LAUNCH_ADJACENT"
-                            )
-
-                            val rightOk = launchApp(
-                                packageName = rightPkg,
-                                isSecond = true,
-                                useAdjacent = useAdjacent,
-                                useMultipleTask = useMultipleTask,
-                                useBounds = useBounds,
-                                verticalSplit = verticalSplit,
-                                useNewTask = useNewTask,
-                                useWindowingMode = false
-                            )
 
                             val canObservePost = hasUsageStatsPermission()
                             val usm = if (canObservePost) {
@@ -574,25 +554,23 @@ class SplitLaunchActivity : Activity() {
                                 }
                                 val accSessionInfo = DualLaunchAccessibilityService.getSessionResult()
 
-                                val finalStatus = if (rightOk && multiWindowAfter) {
+                                val finalStatus = if (multiWindowAfter) {
                                     "SUCCESS"
-                                } else if (rightOk) {
+                                } else if (step3BComplete) {
                                     "PARTIAL_OR_ROM_BLOCKED"
-                                } else if (!step3BComplete) {
-                                    "TIMEOUT"
                                 } else {
-                                    "ERROR_APP2_LAUNCH_FAILED"
+                                    "TIMEOUT"
                                 }
 
                                 Log.i(
                                     TAG,
-                                    "[SPLIT_ACC_SUMMARY] sessionId=${session?.sessionId}, Reason=$waitReason, LeftPinned=$leftPkg, RightLaunched=$rightPkg, clickMethod=$clickMethod, Status=$finalStatus, totalElapsedMs=${totalElapsed}ms, multiWindowAfter=$multiWindowAfter, accInfo=[$accSessionInfo]"
+                                    "[SPLIT_ACC_SUMMARY] sessionId=${session?.sessionId}, Reason=$waitReason, LeftPinned=$leftPkg, RightTarget=$rightPkg, clickMethod=$clickMethod, Status=$finalStatus, totalElapsedMs=${totalElapsed}ms, multiWindowAfter=$multiWindowAfter, accInfo=[$accSessionInfo]"
                                 )
 
                                 saveSummary(
                                     prefs = prefs,
-                                    configLine = "$configLine | multiWinAfter=$multiWindowAfter | Status=$finalStatus | LeftPinned=$leftPkg | RightLaunched=$rightPkg | $accSessionInfo",
-                                    appsLine = "Apps: Left=$leftPkg -> Right=$rightPkg ($rightOk)",
+                                    configLine = "$configLine | multiWinAfter=$multiWindowAfter | Status=$finalStatus | LeftPinned=$leftPkg | RightTarget=$rightPkg | $accSessionInfo",
+                                    appsLine = "Apps: Left=$leftPkg -> Right=$rightPkg",
                                     triggerInfo = triggerInfo,
                                     pkg1EventsLog = pkg1EventsLog,
                                     postEventsLog = postSummary,
@@ -621,7 +599,7 @@ class SplitLaunchActivity : Activity() {
                                     finishAndSaveAcc()
                                 }
                                 postObserveRunnable = observeRun
-                                handler.postDelayed(observeRun, 500L)
+                                handler.postDelayed(observeRun, 1000L)
                             } else {
                                 finishAndSaveAcc()
                             }
