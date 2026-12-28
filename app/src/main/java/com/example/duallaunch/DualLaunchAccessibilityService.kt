@@ -41,6 +41,7 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         private const val IV_ICON_ID = "com.android.quicksplitscreen:id/iv_icon"
         private const val LY_SPLIT_SCREEN_ID = "com.android.quicksplitscreen:id/ly_split_screen"
         private const val TV_TASK_NAME_ID = "com.android.quicksplitscreen:id/tv_task_name"
+        private const val TV_APP_NAME_ID = "com.android.quicksplitscreen:id/tv_app_name"
         private const val TTL_TIMEOUT_MS = 8000L
 
         @Volatile
@@ -134,10 +135,6 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         val pkgName = event.packageName?.toString() ?: ""
         val clsName = event.className?.toString() ?: ""
 
-        if (pkgName != QUICKSTEP_PKG) {
-            return
-        }
-
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             return
         }
@@ -146,16 +143,20 @@ class DualLaunchAccessibilityService : AccessibilityService() {
 
         when (session.state) {
             AccSessionState.WAITING_RECENTS -> {
-                Log.i(TAG, "[STEP_3A_TRIGGER] Recents window detected. Triggering processPhase3A...")
-                handler.postDelayed({
-                    processPhase3A(session)
-                }, 150L)
+                if (pkgName == QUICKSTEP_PKG) {
+                    Log.i(TAG, "[STEP_3A_TRIGGER] Recents window detected. Triggering processPhase3A...")
+                    handler.postDelayed({
+                        processPhase3A(session)
+                    }, 150L)
+                }
             }
             AccSessionState.WAITING_SPLIT_MENU -> {
-                Log.i(TAG, "[STEP_3B_TRIGGER] Split menu window detected. Triggering processPhase3B...")
-                handler.postDelayed({
-                    processPhase3B(session)
-                }, 150L)
+                if (pkgName == QUICKSTEP_PKG) {
+                    Log.i(TAG, "[STEP_3B_TRIGGER] Split menu window detected. Triggering processPhase3B...")
+                    handler.postDelayed({
+                        processPhase3B(session)
+                    }, 150L)
+                }
             }
             AccSessionState.WAITING_SECOND_APP -> {
                 val rightPkg = session.rightTargetPkg.ifBlank { session.expectedPkg2 }
@@ -321,8 +322,15 @@ class DualLaunchAccessibilityService : AccessibilityService() {
                 } else if (elapsed < pollTimeoutMs) {
                     handler.postDelayed(this, 150L)
                 } else {
-                    Log.w(TAG, "[ACC_DRAWER_TIMED_OUT] $rightPkg not matched by text in drawer after ${elapsed}ms. Selecting first item in right drawer...")
-                    clickFirstRightDrawerItem()
+                    Log.w(TAG, "[ACC_DRAWER_TIMED_OUT] $rightPkg not matched by text in drawer after ${elapsed}ms. Swiping up on drawer and retrying search...")
+                    dispatchSwipeUpDrawer()
+                    handler.postDelayed({
+                        val retrySuccess = checkAndClickDialogRecyclerViewItem(rightPkg)
+                        if (!retrySuccess) {
+                            Log.w(TAG, "[ACC_DRAWER_FIRST_ITEM_FALLBACK] Clicking first item in right drawer as final fallback...")
+                            clickFirstRightDrawerItem()
+                        }
+                    }, 500L)
                 }
             }
         }
@@ -332,11 +340,6 @@ class DualLaunchAccessibilityService : AccessibilityService() {
     }
 
     private fun findQuickStepRootNode(): AccessibilityNodeInfo? {
-        val root = rootInActiveWindow
-        if (root != null && root.packageName?.toString() == QUICKSTEP_PKG) {
-            return root
-        }
-
         try {
             val allWindows = windows
             if (!allWindows.isNullOrEmpty()) {
@@ -352,21 +355,17 @@ class DualLaunchAccessibilityService : AccessibilityService() {
             Log.w(TAG, "Error querying windows: ${e.message}")
         }
 
-        return root
+        val root = rootInActiveWindow
+        if (root != null && root.packageName?.toString() == QUICKSTEP_PKG) {
+            return root
+        }
+        return null
     }
 
     private fun checkAndClickDialogRecyclerViewItem(targetPkg: String): Boolean {
         val rootNode = findQuickStepRootNode()
         if (rootNode == null) {
-            Log.d(TAG, "[ACC_DIALOG_CHECK] quickstep rootNode is null")
-            return false
-        }
-
-        val currentPkg = rootNode.packageName?.toString() ?: ""
-        if (currentPkg != QUICKSTEP_PKG) {
-            Log.d(TAG, "[ACC_DIALOG_CHECK] Package is $currentPkg (not $QUICKSTEP_PKG)")
-            @Suppress("DEPRECATION")
-            rootNode.recycle()
+            Log.d(TAG, "[ACC_DIALOG_CHECK] quickstep rootNode is null in all windows")
             return false
         }
 
@@ -379,59 +378,87 @@ class DualLaunchAccessibilityService : AccessibilityService() {
             targetShort
         }
 
-        Log.i(TAG, "[ACC_DIALOG_CHECK] Searching drawer for $targetPkg: short='$targetShort', label='$appLabel'")
+        Log.i(TAG, "[ACC_DIALOG_CHECK] QuickStep window found! Searching drawer for $targetPkg: short='$targetShort', label='$appLabel'")
 
-        val queue = java.util.ArrayDeque<AccessibilityNodeInfo>()
-        queue.add(rootNode)
+        val nameNodes = rootNode.findAccessibilityNodeInfosByViewId(TV_APP_NAME_ID)
 
-        while (!queue.isEmpty()) {
-            val node = queue.poll() ?: continue
-            val textStr = node.text?.toString()?.lowercase() ?: ""
-            val descStr = node.contentDescription?.toString()?.lowercase() ?: ""
-            val viewId = node.viewIdResourceName?.lowercase() ?: ""
+        if (!nameNodes.isNullOrEmpty()) {
+            for (node in nameNodes) {
+                val text = node.text?.toString()?.lowercase() ?: ""
+                Log.d(TAG, "[ACC_DIALOG_ITEM] Inspecting drawer item tv_app_name: '$text'")
 
-            val textMatches = (textStr.isNotEmpty() && (textStr.contains(targetShort) || textStr.contains(appLabel) || appLabel.contains(textStr)))
-            val descMatches = (descStr.isNotEmpty() && (descStr.contains(targetShort) || descStr.contains(appLabel) || appLabel.contains(descStr)))
-
-            if (textMatches || descMatches) {
-                // Get bounds of the exact target app node on screen
-                val bounds = Rect()
-                node.getBoundsInScreen(bounds)
-
-                if (bounds.width() > 0 && bounds.height() > 0) {
-                    val tapX = bounds.centerX().toFloat()
-                    val tapY = bounds.centerY().toFloat()
-                    Log.i(TAG, "[ACC_DIALOG_ITEM_TAP] Located node for $targetPkg at bounds $bounds (center $tapX, $tapY). Executing gesture tap...")
-                    dispatchTap(tapX, tapY)
-                    clicked = true
-                    break
-                }
-
-                if (node.isClickable) {
-                    clicked = node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                    Log.i(TAG, "[ACC_DIALOG_ITEM_CLICK] Clicked node (id=$viewId, text='$textStr', desc='$descStr') for $targetPkg, result=$clicked")
-                    if (clicked) break
-                } else {
-                    var parent = node.parent
-                    while (parent != null) {
-                        if (parent.isClickable) {
-                            clicked = parent.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                            Log.i(TAG, "[ACC_DIALOG_ITEM_CLICK] Clicked parent container for $targetPkg, result=$clicked")
-                            if (clicked) break
-                        }
-                        parent = parent.parent
+                if (text.isNotEmpty() && (text.contains(targetShort) || text.contains(appLabel) || appLabel.contains(text))) {
+                    val parentContainer = node.parent
+                    val bounds = Rect()
+                    if (parentContainer != null) {
+                        parentContainer.getBoundsInScreen(bounds)
+                    } else {
+                        node.getBoundsInScreen(bounds)
                     }
-                    if (clicked) break
-                }
-            }
 
-            for (i in 0 until node.childCount) {
-                node.getChild(i)?.let { queue.add(it) }
+                    if (bounds.width() > 0 && bounds.height() > 0) {
+                        val tapX = bounds.centerX().toFloat()
+                        val tapY = bounds.centerY().toFloat()
+                        Log.i(TAG, "[ACC_DIALOG_MATCH] MATCHED '$text' for $targetPkg! Center bounds: ($tapX, $tapY). Executing gesture tap...")
+                        dispatchTap(tapX, tapY)
+                        clicked = true
+                        break
+                    }
+                }
             }
         }
 
         if (!clicked) {
-            Log.w(TAG, "[ACC_DIALOG_ITEM_CLICK] Could not locate node for $targetPkg in AppResolveInfoDialog")
+            val queue = java.util.ArrayDeque<AccessibilityNodeInfo>()
+            queue.add(rootNode)
+
+            while (!queue.isEmpty()) {
+                val node = queue.poll() ?: continue
+                val textStr = node.text?.toString()?.lowercase() ?: ""
+                val descStr = node.contentDescription?.toString()?.lowercase() ?: ""
+
+                val textMatches = (textStr.isNotEmpty() && (textStr.contains(targetShort) || textStr.contains(appLabel) || appLabel.contains(textStr)))
+                val descMatches = (descStr.isNotEmpty() && (descStr.contains(targetShort) || descStr.contains(appLabel) || appLabel.contains(descStr)))
+
+                if (textMatches || descMatches) {
+                    val bounds = Rect()
+                    node.getBoundsInScreen(bounds)
+
+                    if (bounds.left >= 800 && bounds.width() > 0 && bounds.height() > 0) {
+                        val tapX = bounds.centerX().toFloat()
+                        val tapY = bounds.centerY().toFloat()
+                        Log.i(TAG, "[ACC_DIALOG_MATCH_FALLBACK] Matched '$textStr' for $targetPkg at ($tapX, $tapY). Executing gesture tap...")
+                        dispatchTap(tapX, tapY)
+                        clicked = true
+                        break
+                    }
+
+                    if (node.isClickable) {
+                        clicked = node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+                        Log.i(TAG, "[ACC_DIALOG_ITEM_CLICK] Clicked node for $targetPkg, result=$clicked")
+                        if (clicked) break
+                    } else {
+                        var parent = node.parent
+                        while (parent != null) {
+                            if (parent.isClickable) {
+                                clicked = parent.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+                                Log.i(TAG, "[ACC_DIALOG_ITEM_CLICK] Clicked parent container for $targetPkg, result=$clicked")
+                                if (clicked) break
+                            }
+                            parent = parent.parent
+                        }
+                        if (clicked) break
+                    }
+                }
+
+                for (i in 0 until node.childCount) {
+                    node.getChild(i)?.let { queue.add(it) }
+                }
+            }
+        }
+
+        if (!clicked) {
+            Log.w(TAG, "[ACC_DIALOG_ITEM_CLICK] Could not locate text node for $targetPkg in AppResolveInfoDialog")
         }
 
         @Suppress("DEPRECATION")
@@ -449,17 +476,15 @@ class DualLaunchAccessibilityService : AccessibilityService() {
             val node = queue.poll() ?: continue
             node.getBoundsInScreen(bounds)
 
-            // Filter for items inside the right drawer (x > 960)
+            // Filter for items inside the right drawer (x >= 960)
             if (bounds.left >= 960 && bounds.width() > 50 && bounds.height() > 50) {
-                if (node.isClickable) {
-                    val tapX = bounds.centerX().toFloat()
-                    val tapY = bounds.centerY().toFloat()
-                    Log.i(TAG, "[ACC_FIRST_RIGHT_ITEM] Clicking item in right drawer at bounds $bounds (center $tapX, $tapY)...")
-                    dispatchTap(tapX, tapY)
-                    @Suppress("DEPRECATION")
-                    rootNode.recycle()
-                    return true
-                }
+                val tapX = bounds.centerX().toFloat()
+                val tapY = bounds.centerY().toFloat()
+                Log.i(TAG, "[ACC_FIRST_RIGHT_ITEM] Clicking item in right drawer at bounds $bounds (center $tapX, $tapY)...")
+                dispatchTap(tapX, tapY)
+                @Suppress("DEPRECATION")
+                rootNode.recycle()
+                return true
             }
 
             for (i in 0 until node.childCount) {
@@ -470,6 +495,22 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         @Suppress("DEPRECATION")
         rootNode.recycle()
         return false
+    }
+
+    private fun dispatchSwipeUpDrawer() {
+        val path = Path().apply {
+            moveTo(1440f, 550f)
+            lineTo(1440f, 200f)
+        }
+        val stroke = GestureDescription.StrokeDescription(path, 0, 300)
+        val gesture = GestureDescription.Builder().addStroke(stroke).build()
+
+        dispatchGesture(gesture, object : GestureResultCallback() {
+            override fun onCompleted(gestureDescription: GestureDescription?) {
+                super.onCompleted(gestureDescription)
+                Log.i(TAG, "[ACCESSIBILITY] Swipe up drawer gesture completed successfully")
+            }
+        }, null)
     }
 
     private fun dispatchTap(x: Float, y: Float) {
