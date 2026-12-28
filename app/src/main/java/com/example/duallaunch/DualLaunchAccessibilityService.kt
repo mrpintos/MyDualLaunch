@@ -2,10 +2,8 @@ package com.example.duallaunch
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
-import android.app.ActivityOptions
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import android.graphics.Path
 import android.graphics.Rect
 import android.os.Handler
@@ -159,8 +157,15 @@ class DualLaunchAccessibilityService : AccessibilityService() {
                     processPhase3B(session)
                 }, 150L)
             }
+            AccSessionState.WAITING_SECOND_APP -> {
+                val rightPkg = session.rightTargetPkg.ifBlank { session.expectedPkg2 }
+                Log.i(TAG, "[STEP_3C_TRIGGER] AppResolveInfoDialog drawer window detected! Searching for $rightPkg...")
+                handler.postDelayed({
+                    checkAndClickDialogRecyclerViewItem(rightPkg)
+                }, 100L)
+            }
             else -> {
-                // IDLE or WAITING_SECOND_APP: ignore
+                // IDLE
             }
         }
     }
@@ -169,26 +174,52 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         if (activeSession?.sessionId != session.sessionId) return
         if (session.state != AccSessionState.WAITING_RECENTS) return
 
-        Log.i(TAG, "[STEP_3A] Searching for $IV_ICON_ID in $QUICKSTEP_PKG...")
+        Log.i(TAG, "[STEP_3A] Searching for $IV_ICON_ID in $QUICKSTEP_PKG for expectedPkg1=${session.expectedPkg1}...")
         val rootNode = findQuickStepRootNode()
         var clicked = false
 
         if (rootNode != null) {
-            val nodes = rootNode.findAccessibilityNodeInfosByViewId(IV_ICON_ID)
-            if (!nodes.isNullOrEmpty()) {
-                for (node in nodes) {
-                    if (node.isClickable) {
-                        clicked = node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                        if (clicked) {
-                            session.lastTriggerMethod = "NODE_CLICK_IV_ICON"
-                            Log.i(TAG, "[STEP_3A] Successfully clicked $IV_ICON_ID via NODE_CLICK")
+            val pkg1Short = session.expectedPkg1.substringAfterLast('.').lowercase()
+            val pkg1Label = try {
+                packageManager.getApplicationLabel(packageManager.getApplicationInfo(session.expectedPkg1, 0)).toString().lowercase()
+            } catch (_: Exception) {
+                pkg1Short
+            }
+
+            Log.i(TAG, "[STEP_3A] Search terms for App 1: short='$pkg1Short', label='$pkg1Label'")
+
+            val iconNodes = rootNode.findAccessibilityNodeInfosByViewId(IV_ICON_ID)
+            val nameNodes = rootNode.findAccessibilityNodeInfosByViewId(TV_TASK_NAME_ID)
+
+            var targetIconNode: AccessibilityNodeInfo? = null
+
+            if (!nameNodes.isNullOrEmpty()) {
+                for (i in nameNodes.indices) {
+                    val text = nameNodes[i].text?.toString()?.lowercase() ?: ""
+                    Log.i(TAG, "[STEP_3A] Inspecting Recents card $i text: '$text'")
+                    if (text.contains(pkg1Short) || text.contains(pkg1Label) || pkg1Label.contains(text)) {
+                        if (i < iconNodes.size) {
+                            targetIconNode = iconNodes[i]
+                            Log.i(TAG, "[STEP_3A] Matched App 1 '$text' on Recents card $i!")
                             break
                         }
                     }
                 }
-            } else {
-                Log.w(TAG, "[STEP_3A] Node $IV_ICON_ID not found in active window root")
             }
+
+            if (targetIconNode == null && !iconNodes.isNullOrEmpty()) {
+                targetIconNode = iconNodes.firstOrNull()
+                Log.w(TAG, "[STEP_3A] Could not match card title; falling back to first Recents card icon")
+            }
+
+            if (targetIconNode != null && targetIconNode.isClickable) {
+                clicked = targetIconNode.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+                if (clicked) {
+                    session.lastTriggerMethod = "NODE_CLICK_IV_ICON"
+                    Log.i(TAG, "[STEP_3A] Successfully clicked $IV_ICON_ID via NODE_CLICK")
+                }
+            }
+
             @Suppress("DEPRECATION")
             rootNode.recycle()
         }
@@ -275,7 +306,7 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         deferredLaunchRunnable?.let { handler.removeCallbacks(it) }
 
         val startTime = SystemClock.elapsedRealtime()
-        val pollTimeoutMs = 3500L
+        val pollTimeoutMs = 4000L
 
         val checkRunnable = object : Runnable {
             override fun run() {
@@ -290,23 +321,8 @@ class DualLaunchAccessibilityService : AccessibilityService() {
                 } else if (elapsed < pollTimeoutMs) {
                     handler.postDelayed(this, 150L)
                 } else {
-                    Log.w(TAG, "[ACC_FALLBACK] $rightPkg not found in drawer after ${elapsed}ms. Executing fallback startActivity...")
-                    val launchIntent = packageManager.getLaunchIntentForPackage(rightPkg)
-                    if (launchIntent != null) {
-                        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
-                        val options = ActivityOptions.makeBasic()
-                        val metrics = resources.displayMetrics
-                        val w = metrics.widthPixels
-                        val h = metrics.heightPixels
-                        options.setLaunchBounds(Rect(w / 2, 0, w, h))
-
-                        try {
-                            startActivity(launchIntent, options.toBundle())
-                            Log.i(TAG, "[ACC_FALLBACK_SUCCESS] Started $rightPkg with bounds [${w / 2}, 0, $w, $h]")
-                        } catch (e: Exception) {
-                            Log.e(TAG, "[ACC_FALLBACK_ERROR] Failed starting $rightPkg: ${e.message}")
-                        }
-                    }
+                    Log.w(TAG, "[ACC_DRAWER_TIMED_OUT] $rightPkg not matched by text in drawer after ${elapsed}ms. Selecting first item in right drawer...")
+                    clickFirstRightDrawerItem()
                 }
             }
         }
@@ -421,6 +437,39 @@ class DualLaunchAccessibilityService : AccessibilityService() {
         @Suppress("DEPRECATION")
         rootNode.recycle()
         return clicked
+    }
+
+    private fun clickFirstRightDrawerItem(): Boolean {
+        val rootNode = findQuickStepRootNode() ?: return false
+        val bounds = Rect()
+        val queue = java.util.ArrayDeque<AccessibilityNodeInfo>()
+        queue.add(rootNode)
+
+        while (!queue.isEmpty()) {
+            val node = queue.poll() ?: continue
+            node.getBoundsInScreen(bounds)
+
+            // Filter for items inside the right drawer (x > 960)
+            if (bounds.left >= 960 && bounds.width() > 50 && bounds.height() > 50) {
+                if (node.isClickable) {
+                    val tapX = bounds.centerX().toFloat()
+                    val tapY = bounds.centerY().toFloat()
+                    Log.i(TAG, "[ACC_FIRST_RIGHT_ITEM] Clicking item in right drawer at bounds $bounds (center $tapX, $tapY)...")
+                    dispatchTap(tapX, tapY)
+                    @Suppress("DEPRECATION")
+                    rootNode.recycle()
+                    return true
+                }
+            }
+
+            for (i in 0 until node.childCount) {
+                node.getChild(i)?.let { queue.add(it) }
+            }
+        }
+
+        @Suppress("DEPRECATION")
+        rootNode.recycle()
+        return false
     }
 
     private fun dispatchTap(x: Float, y: Float) {
